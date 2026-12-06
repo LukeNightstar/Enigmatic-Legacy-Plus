@@ -879,7 +879,6 @@
   "tooltip.enigmaticlegacy.voidTome1": "§5- §d방어 무시§5 피해가 §6%1$s§5 감소합니다.",
   "tooltip.enigmaticlegacy.voidTome2": "§5- §6%1$s§5 확률로 받는 피해를 무효화합니다.",
 
-
   "tooltip.enigmaticlegacy.antiqueBag1": "§d엔더 상자§5와 유사한 보관함입니다.",
   "tooltip.enigmaticlegacy.antiqueBag2": "§5보관된 책들은 인벤토리에 있는 것으로",
   "tooltip.enigmaticlegacy.antiqueBag3": "§5간주됩니다.",
@@ -1574,80 +1573,5 @@
   "quote.terrifying_form_2": "그것은 너와 다르지 않은 저주를 품고 있다... 불멸의 저주 말이다.",
 
   "quote.toll_paid_1": "통행료를 지불하면 증오와 슬픔의 부담스러운 팽창에서 벗어날 수 있다...",
-  "quote.toll_paid_2": "...그 반지에 갇혀 있는 그것들로부터.",
-
-  "book.enigmaticlegacy.landing_text": "당신 앞에 놓여 있는 것은 이 세상의 위대한 비밀들이 속해 있는 위대한 지식의 우물이 꼼꼼하게 연구되고 목록화 된 것입니다.<br2/>당신의 여정이 계속되고 세상이 당신에게 스스로를 드러낼 때, 이 책을 다시 펴서 모아온 지식을 다시 보게 될 것입니다.",
-
-  "book.enigmaticlegacy.category.world.name": "세계",
-  "book.enigmaticlegacy.category.world.desc": "어떤 이들은 보물을 찾기 위해 눈에 보이는 모든 것을 아무 생각 없이 헤집어 놓습니다. 완전히 부당한 길은 아니지만, 밤에 맹목적으로 피를 갈구하는 괴물들보다 나을까요?... 조금 더 자세히 들여다본다면, 옛 시대의 폐허와 흔적이 때로는 많은 것을 들려줄 것입니다.",
-
-  "book.enigmaticlegacy.category.materials.name": "자원 & 재료",
-  "book.enigmaticlegacy.category.materials.desc": "당신은 이 세계의 대부분의 일상적인 자원과 재료에 익숙합니다. 하지만 조금 더 깊이 파보면 본 적 없는 것들을 발견할 수도 있습니다.<br2/>더 나은 도구와 갑옷을 만들 새로운 재료를 찾고 있다면, 그 재료의 특성을 적어 두는 것이 좋을 것입니다.",
-
-  "book.enigmaticlegacy.entry.soul_loss.name": "영혼의 소실",
-  "book.enigmaticlegacy.entry.soul_loss.heading.1": "수정",
-  "book.enigmaticlegacy.entry.soul_loss.page.1": "모든 죽음에는 나름의 희생이 따르지만, 다른 것들보다 훨씬 더 중요한 희생이 있습니다.<br2/>이 세상에서 죽을 때마다, 당신의 영혼 일부가 분리되어 죽은 자리에 남게 됩니다.",
-  "book.enigmaticlegacy.entry.soul_loss.page.2": "이 영혼의 일부는 영혼 수정이라는 형태로 구체화됩니다. 다행히 구체화된 영혼은 다소 덜 취약해집니다.<br2/>영혼 수정은 공중에 떠다니며, 어떤 힘에도 반응하지 않고, 더 높은 성질의 무언가에 의해서만 파괴됩니다.",
-  "book.enigmaticlegacy.entry.soul_loss.page.3": "다른 반신들도 당신의 수정을 차지하거나 파괴할 수 없습니다.<br2/>영혼의 조각을 잃을 때마다 활력이 약해져 죽기 쉬워집니다. 하지만 영혼 수정에 접근하면, 잃어버린 영혼 조각이 결정에서 해방되어 즉시 흡수됩니다.",
-  "book.enigmaticlegacy.entry.soul_loss.page.4": "최악의 상황에서도 모든 생명력을 잃지는 않을 것입니다. 영혼이 얇아질수록 한 번 더 찢어지는 것에 대한 저항력이 강해지기 때문입니다.<br2/>어느 시점이 되면 더 이상 영혼 파편을 잃지 않겠지만, 그때쯤이면 물리적 위협에 매우 취약한 상태일 것입니다.",
-
-  "book.enigmaticlegacy.entry.earth_heart.name": "대지의 심장",
-  "book.enigmaticlegacy.entry.earth_heart.heading.1": "심장",
-  "book.enigmaticlegacy.entry.earth_heart.heading.2": "파편",
-  "book.enigmaticlegacy.entry.earth_heart.page.1": "끝없는 바다의 자연에 묶인 바다의 심장이 있듯이, 바위 깊은 곳에서 태어나 원시 에너지를 캡슐화한 대지의 심장이 있습니다. 오버월드 표면 아래의 가장 깊은 지하 감옥에서 발견될 수 있습니다.",
-  "book.enigmaticlegacy.entry.earth_heart.page.2": "이 심장이 가진 원소의 힘은 주문석과 유사하지만, 주문석과 달리 모든 세계의 시작을 알린 원시적인 혼돈에서 비롯되지 않고, 훨씬 늦게 태어나 오랜 세월 동안 지각에서 서서히 응결되었습니다.",
-  "book.enigmaticlegacy.entry.earth_heart.page.3": "결과적인 형태는 소유자에게 직접 영향을 주지는 않지만, 적절히 활용하면 에너지를 필요로 하는 강력한 유물의 핵심이 될 수 있습니다.",
-
-  "book.enigmaticlegacy.entry.infernal_cinder.name": "지옥의 잔불",
-  "book.enigmaticlegacy.entry.infernal_cinder.heading.1": "잔불",
-  "book.enigmaticlegacy.entry.infernal_cinder.page.1": "지옥의 불타는 화염이 네더 곳곳에 이러한 재를 남겼습니다. 잔불은 여전히 분노를 뽐내며 분출구를 찾고 있습니다.<br2/>잔불을 사용하여 다양한 아이템을 만들 수 있지만, 모두 극단적이고 개성이 넘칩니다. 잘 다루지 못한다면 쉽게 시도하지 마십시오.",
-  "book.enigmaticlegacy.entry.infernal_cinder.page.2": "한편, 잔불과 저주 사이의 호환성은 뛰어납니다. 저주를 함께 지니고 있다면 과감히 시도해 보십시오. 실망시키지 않을 것입니다.",
-
-  "book.enigmaticlegacy.entry.ichor_droplet.name": "이코르 방울",
-  "book.enigmaticlegacy.entry.ichor_droplet.heading.1": "이코르",
-  "book.enigmaticlegacy.entry.ichor_droplet.page.1": "소위 \"신들의 피\"를 얻을 수 있는 안정적인 방법을 마침내 발견했습니다. 네더에서 떠다니는 가스트를 사냥하는 것입니다.<br2/>저주의 힘이 가스트의 피와 눈물에 남아 있던 미세한 \"신성\"을 활성화하여 이코르가 다시 나타나게 되었습니다.",
-  "book.enigmaticlegacy.entry.ichor_droplet.page.2": "하지만 이 \"신성\"이 어디서 오는지 깊이 고민하지 마십시오. 고대 시대의 비밀이기 때문입니다.<br2/>지금 생각해야 할 것은 이 예상치 못한 산물을 어떻게 활용할 것인지입니다. 예를 들어, 극단적인 물약을 제조하는 것입니다.",
-
-  "book.enigmaticlegacy.entry.etherium.name": "에테리움",
-  "book.enigmaticlegacy.entry.etherium.page.1": "이름과는 달리 이 재료는 물리적으로 매우 견고합니다.<br2/>이야기는 사실이었습니다. 에테리움은 이전에 접한 지식의 조각들이 말한 놀라운 속성을 진정으로 가지고 있습니다.",
-  "book.enigmaticlegacy.entry.etherium.page.2": "녹는점이 상당히 높아 네더라이트처럼 불과 용암에 강하고 내구성이 훨씬 뛰어납니다. 또한 이 금속은 맥동하는 에너지로 가득 차 있어 어떤 형태로든 만들어낼 수 있습니다.<br2/>당신 같은 존재에게 형태를 만드는 능력은 의심의 여지가 없습니다.",
-  "book.enigmaticlegacy.entry.etherium.page.3": "이 세계는 곧 당신이 새로 단조한 에테리움 도구의 위력을 보게 될 것입니다.",
-
-  "book.enigmaticlegacy.entry.astral_dust.name": "천상의 가루",
-  "book.enigmaticlegacy.entry.astral_dust.heading.1": "먼지로",
-  "book.enigmaticlegacy.entry.astral_dust.page.1": "엔드 도시에 숨겨진 이 파악하기 힘든 물질은 놀라운 특성을 가지고 있습니다. 모든 원소의 힘이 그 안에서 혼합되어 안정적인 형태를 유지합니다. 천상의 가루는 혼돈스럽고 영원하지 않은 창조물 자체와 비슷하지만, 시간 속에 얼어붙어 그 순간의 아름다움을 볼 수 있게 해줍니다.",
-  "book.enigmaticlegacy.entry.astral_dust.page.2": "그것이 가진 신비한 힘은 엄청나지만, 건설적으로 활용하려면 신중하게 처리해야 합니다. 시간이 지남에 따라 많은 응용을 발견하게 될 것입니다.",
-
-  "book.enigmaticlegacy.entry.cosmic_heart.name": "우주의 심장",
-  "book.enigmaticlegacy.entry.cosmic_heart.page.1": "다른 차원의 힘을 담은 신비한 재료의 정밀한 선택으로 바다의 심장의 본질을 변경하여 훨씬 더 강력한 무언가로 바꿀 수 있습니다. 우주 자체의 힘이 이제 당신의 손에 달려 있습니다.",
-  "book.enigmaticlegacy.entry.cosmic_heart.page.2": "현실을 바꾸는 에너지로 어떤 인공물을 만들 수 있을지는 시간이 말해줄 것입니다.<br2/>하지만 한 가지는 확실합니다. 세상은 그들의 발자취 아래에서 떨게 될 것입니다.",
-
-  "book.enigmaticlegacy.entry.twisted_heart.name": "비틀린 심장",
-  "book.enigmaticlegacy.entry.twisted_heart.page.1": "이 운명을 선택한 것은 바로 당신입니다. 이 선택이 긴 여정에서 어떤 슬픔과 후회를 줄지 인지했지만, 여전히 잘 해내고 있습니다.<br2/>어쨌든 돌아갈 길은 없습니다 - 저주의 힘을 이용하기 위해 앞으로 나아갈 수밖에 없습니다.",
-  "book.enigmaticlegacy.entry.twisted_heart.page.2": "필요한 재료에 접근할 수 있다면 보이는 것만큼 복잡하지 않습니다. 저주들 자신이 적극적으로 부패를 주변 세상에 퍼뜨릴 새로운 방법을 찾고 있기 때문입니다.",
-  "book.enigmaticlegacy.entry.twisted_heart.page.3": "그들은 당신의 도움을 약간 필요로 할 뿐입니다.<br2/>대지의 심장을 획득하자마자 반지의 어두운 힘과 공명하며 순수한 에너지가 약간 어긋난다는 것을 알아차렸습니다.",
-  "book.enigmaticlegacy.entry.twisted_heart.page.4": "이 영향은 심장을 즉시 변화시킬 정도는 아니지만, 신비한 재료들과 반신적 힘을 투입하면 심장의 핵심과 저주 사이의 연결을 강화시켜 완전히 다른 무언가로 변화시킬 수 있습니다.",
-
-  "book.enigmaticlegacy.entry.evil_essence.name": "악명의 정수",
-  "book.enigmaticlegacy.entry.evil_essence.heading.1": "정수",
-  "book.enigmaticlegacy.entry.evil_essence.page.1": "네더의 별이 위더의 물리적 용기의 핵심인 반면, 이 물질은 불멸의 영혼의 순수한 에너지 표현입니다. 아주 작은 부분이지만 당신의 손에 헤아릴 수 없는 잠재력을 가지고 있습니다.<br2/>저주받은 존재인 것과 묘한 관계가 있어 이 정수를 얻을 수 있었습니다.",
-  "book.enigmaticlegacy.entry.evil_essence.page.2": "당신이 다가갈수록 붙잡고 싶은 듯 더 가까이 다가옵니다. 아마도 그렇게 하도록 허락할 수 있을까요...? 아뇨, 그것은 어리석은 생각일 것입니다.",
-  "book.enigmaticlegacy.entry.evil_essence.page.3": "그러나 한 가지는 의심할 여지가 없습니다 - 이 물질에는 엄청난 양의 어둡고 뒤틀린 힘이 담겨 있습니다. 당신은 분명 이것으로 무언가를 할 것입니다.",
-
-  "book.enigmaticlegacy.entry.pure_heart.name": "순수한 심장",
-  "book.enigmaticlegacy.entry.pure_heart.page.1": "다른 재료를 사용하면 비틀린 심장과는 다른 제작을 시도할 수 있습니다. 숨겨진 어두운 오염과 미세한 신성의 조합이 밝은 외관의 이 기묘한 창조물을 탄생시켰습니다.<br2/>순수한 심장과 그 파생 아이템은 공격적인 힘보다 주로 보호와 지원을 제공합니다.",
-  "book.enigmaticlegacy.entry.pure_heart.page.2": "하지만 신성한 창조물임에도 저주의 힘에 의존해야 한다는 점은 아이러니합니다. 이러한 아이템을 사용할 때는 숨겨진 위험에 주의하십시오.",
-
-  "book.enigmaticlegacy.entry.sacred_crystal.name": "신성한 수정",
-  "book.enigmaticlegacy.entry.sacred_crystal.heading.1": "수정",
-  "book.enigmaticlegacy.entry.sacred_crystal.page.1": "겉보기에 신성한 창조물을 해체하고 순수한 이코르 정령의 핵심을 탈취하십시오. 수정은 다른 어떤 것과도 다른 순수하고 신성한 힘으로 가득 차 있지만, 당신 안의 저주가 그것을 거부하지는 않는 것 같습니다.<br2/>순수한 이코르 정령의 기묘한 저항과 회복 효과가 이 아이템에 완벽하게 계승되어 있으며,",
-  "book.enigmaticlegacy.entry.sacred_crystal.page.2": "방어를 주제로 한 아이템을 제작하는 데 사용할 수 있습니다.<br2/>하지만 흥미로운 것은 저주와 그 안에 내재된 힘 사이의 관계입니다. 저항할 수 있을까? 역전시킬 수 있을까? 대체할 수 있을까?...",
-
-  "book.enigmaticlegacy.entry.abyssal_heart.name": "심연의 심장",
-  "book.enigmaticlegacy.entry.abyssal_heart.heading.1": "심장",
-  "book.enigmaticlegacy.entry.abyssal_heart.page.1": "이 소름 끼치는 혐오가 처음 당신의 손에 떨어졌을 때, 설명할 수 없는 감정의 혼합이 마음을 압도했습니다. 공포와 흥분, 감탄과 혐오가 뒤섞인 가운데, 그 외로운 눈의 시선이 이해할 수 없는 의도로 당신을 덮쳤습니다.",
-  "book.enigmaticlegacy.entry.abyssal_heart.page.2": "감정의 초기 파도가 물러나면서 그것이 위협이 되지 않는다고 결론지었습니다.<br2/>그러나 그것이 진정 무엇이고 어디서 왔는지는 모릅니다. 아마도 일곱 저주에도 불구하고 살려는 노력이 이름 모를 기이한 힘에 의해 감지되었고,",
-  "book.enigmaticlegacy.entry.abyssal_heart.page.3": "당신의 저주받은 존재를 통해 세상에 스스로를 연결하기로 선택했을 것입니다. 어쩌면 단순한 우연일지도 모르고, 당신의 병든 마음이 악몽 같은 열병에서 이 공포를 만들어냈는지도 모릅니다.",
-  "book.enigmaticlegacy.entry.abyssal_heart.page.4": "아마도 모르는 것이 최선일 것입니다. 어떤 진실은 인간이 상상할 수 있는 것보다 훨씬 더 불안하기 때문입니다.<br2/>어쨌든, 이제 당신은 이것의 정당한 소유자입니다. 머지 않아 상상할 수 없을 정도로 폭력적이고 무서운 용도로 사용하게 될 것입니다... 세상은 당신에게 가한 모든 고통에 대해 10배의 고통을 겪을 것입니다."
-
+  "quote.toll_paid_2": "...그 반지에 갇혀 있는 그것들로부터."
 }
