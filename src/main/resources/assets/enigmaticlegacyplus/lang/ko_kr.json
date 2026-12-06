@@ -1048,8 +1048,8 @@
   "tooltip.enigmaticlegacy.canUndone": "§4되돌릴 수 없습니다.",
 
   "tooltip.enigmaticlegacy.totemofMalice1": "§6인벤토리 또는 큐리오 칸에 있을 때:",
-  "tooltip.enigmaticlegacy.totemofMalice2": "§5- §d약탈자§5에게 가하는 피해가 §6%1$s§5 증가합니다.",
-  "tooltip.enigmaticlegacy.totemofMalice3": "§5- §d약탈자§5로부터 받는 피해가 §6%1$s§5 감소합니다.",
+  "tooltip.enigmaticlegacy.totemofMalice2": "§5- §d우민(약탈자)§5에게 가하는 피해가 §6%1$s§5 증가합니다.",
+  "tooltip.enigmaticlegacy.totemofMalice3": "§5- §d우민(약탈자)§5으로부터 받는 피해가 §6%1$s§5 감소합니다.",
   "tooltip.enigmaticlegacy.totemofMalice4": "§5들고 있거나 장착 시 죽음을 방지할 수 있습니다.",
   "tooltip.enigmaticlegacy.totemofMalice5": "§5발동 시 주변에 피해를 줍니다.",
   "tooltip.enigmaticlegacy.totemofMalice4_alt": "§5§m들고 있거나 장착 시 죽음을 방지할 수 있습니다.",
