@@ -36,6 +36,7 @@ This branch **modifies** Auviotre's Enigmatic Legacy Plus (1.21.1-1.1.3). The mo
   off hand no longer re-resonates with it and deletes the stored spellstone.
 - Wither: Nefarious Essence now drops from a LivingDropsEvent handler instead of a mixin, so it still drops with
   mods that cancel the Wither's own death loot, such as Wither Reincarnated.
+- Purified Necklace: its bonus to the Ring of Redemption now applies, and is not saved into the ring as the ring grows.
 - Korean translation (`ko_kr.json`), and the Eldritch Amulet tooltip updated in the other languages.
 - A native [EMI](https://modrinth.com/mod/emi) plugin (`compat/emi`): Spellstone Crafting and Tainting categories,
   the Annihilating Sword recipe and recipe filling for the Spellstone Table, so these show in EMI without JEI.

@@ -133,12 +133,15 @@ public class RedemptionRing extends BaseCurioItem {
             entity.heal(Math.max(delta / 20.0F * Helper.getRegenerationModifier(entity, stack), 0.5F));
         }
         long threshold = stack.getOrDefault(EnigmaticComponents.REDEMPTION_THRESHOLD, Long.MAX_VALUE);
-        if (entity.tickCount % 20 == 0 && level >= 0 && level < 6 && threshold != Long.MAX_VALUE) {
+        // Fork change: the ring grows from its own level. Growing from a level that includes the Purified Necklace's bonus
+        // saved the bonus into the ring, so it stayed after the necklace was taken off.
+        int ownLevel = Helper.getLevel(null, stack);
+        if (entity.tickCount % 20 == 0 && ownLevel < 6 && threshold != Long.MAX_VALUE) {
             long timer = stack.getOrDefault(EnigmaticComponents.REDEMPTION_TIMER, 0L);
             timer += 1;
             if (timer > threshold) {
                 timer = 0L;
-                stack.set(EnigmaticComponents.REDEMPTION_LEVEL, level + 1);
+                stack.set(EnigmaticComponents.REDEMPTION_LEVEL, ownLevel + 1);
                 stack.set(EnigmaticComponents.REDEMPTION_THRESHOLD, Mth.lfloor(threshold * 1.2));
             }
             stack.set(EnigmaticComponents.REDEMPTION_TIMER, timer);
@@ -171,7 +174,8 @@ public class RedemptionRing extends BaseCurioItem {
             int level = Math.clamp(stack.getOrDefault(EnigmaticComponents.REDEMPTION_LEVEL, 0), 0, 6);
             if (entity == null) return level;
             ItemStack necklace = EnigmaticHandler.getCurio(entity, EnigmaticItems.PURE_NECKLACE);
-            if (!necklace.isEmpty() && TheNecklace.Info.get(necklace).level() == 4) level++;
+            // Fork change: this checked for level 4, but a finished necklace is level 3, so the bonus never applied.
+            if (!necklace.isEmpty() && TheNecklace.Info.get(necklace).level() == 3) level++;
             return level;
         }
 
