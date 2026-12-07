@@ -40,6 +40,10 @@ This repository **modifies** Auviotre's Enigmatic Legacy Plus (1.21.1-1.1.3). Th
   - The Antique Bag inventory uses NeoForge's transfer API (`ItemStacksResourceHandler`) instead of the removed-soon
     `ItemStackHandler`; bags saved in the old format are still read. Curios, JEI and screen calls deprecated for
     removal are replaced with their current equivalents.
+  - Farmer's Delight's Nourishment effect, which the Forbidden Fruit blocks, is looked up by its registry id
+    (`farmersdelight:nourishment`) once registries are filled, so there is no compile dependency on Farmer's Delight.
+  - The Patchouli Spellstone page processor reads the Spellstone recipes that the server syncs to clients, and a
+    missing recipe leaves the page empty instead of crashing the book.
   - The Annihilating Sword keeps an empty `ATTRIBUTE_MODIFIERS` component (its stats are computed per stack), so mods
     that read that component from every item, such as Better Combat, do not crash.
 - Gameplay and translation changes made for this fork (marked "Fork change" in the code):
