@@ -176,9 +176,17 @@ public class PermanentItemEntity extends Entity {
                         this.level().addParticle(ParticleTypes.PORTAL, this.getX(), this.getY() + (this.getBbHeight() / 2), this.getZ(), ((Math.random() - 0.5) * 2.0), ((Math.random() - 0.5) * 2.0), ((Math.random() - 0.5) * 2.0));
                     }
                 }
-            } else if (this.level() instanceof ServerLevel level && this.tickCount % 25 == 0 && ownerId != null && this.acceptors == null) {
-                ServerPlayer player = (ServerPlayer) level.getPlayerByUUID(ownerId);
-                if (player != null) PacketDistributor.sendToPlayer(player, new PermanentOwnerSyncPacket(this.getId(), ownerId));
+            } else if (this.level() instanceof ServerLevel level && this.tickCount % 25 == 0) {
+                // Fork change: the client hides the item until it knows who may see it, and forgets that whenever the entity
+                // is loaded or tracked again, so both kinds are sent repeatedly.
+                Item item = this.getItem().getItem();
+                if (item instanceof ISharableItem) {
+                    if (this.acceptors != null)
+                        PacketDistributor.sendToPlayersTrackingEntity(this, new AcceptorSyncPacket(this.getId(), this.acceptors));
+                } else if (item instanceof IPermanentCrystal && ownerId != null) {
+                    ServerPlayer player = (ServerPlayer) level.getPlayerByUUID(ownerId);
+                    if (player != null) PacketDistributor.sendToPlayer(player, new PermanentOwnerSyncPacket(this.getId(), ownerId));
+                }
             }
 
             ++this.age;

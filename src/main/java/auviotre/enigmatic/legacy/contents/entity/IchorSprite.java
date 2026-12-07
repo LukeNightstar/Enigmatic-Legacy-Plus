@@ -306,7 +306,7 @@ public class IchorSprite extends PathfinderMob implements TraceableEntity {
         if (player != this.getOwner()) return InteractionResult.PASS;
         boolean flag = !stack.has(EnigmaticComponents.BLESSED) && stack.getOrDefault(EnigmaticComponents.CURSED, false) && !stack.has(EnigmaticComponents.ELDRITCH);
         if (flag) flag = TotemOfSprite.checkNotEvilItem(player.level(), stack.getItem()) && RedemptionRing.Helper.getLevel(player) > 6;
-        if (!stack.isEmpty() && this.isEffectiveAi() && this.getBrain().isActive(Activity.IDLE) && (flag || stack.is(EnigmaticItems.SACRED_CRYSTAL) || stack.is(EnigmaticItems.ICHOR_DROPLET) && this.getHealth() != this.getMaxHealth())) {
+        if (!stack.isEmpty() && this.getMainHandItem().isEmpty() && this.isEffectiveAi() && this.getBrain().isActive(Activity.IDLE) && (flag || stack.is(EnigmaticItems.SACRED_CRYSTAL) || stack.is(EnigmaticItems.ICHOR_DROPLET) && this.getHealth() != this.getMaxHealth())) {
             this.setItemInHand(InteractionHand.MAIN_HAND, stack.copyWithCount(1));
             stack.consume(1, player);
             return InteractionResult.SUCCESS;
@@ -367,6 +367,7 @@ public class IchorSprite extends PathfinderMob implements TraceableEntity {
                     } else if (stack.is(EnigmaticItems.ICHOR_DROPLET)) {
                         level.sendParticles(EnigmaticParticles.ICHOR.get(), sprite.getX(), sprite.getY(), sprite.getZ(), 8, 0, 0, 0, 0.1);
                         sprite.heal(sprite.getMaxHealth() * 0.2F);
+                        this.finish(level, sprite, gameTime);
                     } else {
                         stack.set(EnigmaticComponents.BLESSED, true);
                         stack.set(EnigmaticComponents.BETRAYED, true);
@@ -374,13 +375,17 @@ public class IchorSprite extends PathfinderMob implements TraceableEntity {
                         if (sprite.getOwner() instanceof Player player) {
                             player.getCooldowns().addCooldown(EnigmaticItems.TOTEM_OF_SPRITE.toStack(), 1600);
                         }
-                        sprite.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
-                        sprite.swing(InteractionHand.MAIN_HAND);
-                        this.transTimer = 0;
-                        this.doStop(level, sprite, gameTime);
+                        this.finish(level, sprite, gameTime);
                     }
                 }
             }
+        }
+
+        private void finish(ServerLevel level, IchorSprite sprite, long gameTime) {
+            sprite.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+            sprite.swing(InteractionHand.MAIN_HAND);
+            this.transTimer = 0;
+            this.doStop(level, sprite, gameTime);
         }
     }
 

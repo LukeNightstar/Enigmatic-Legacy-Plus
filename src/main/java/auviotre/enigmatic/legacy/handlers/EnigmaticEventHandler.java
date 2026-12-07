@@ -104,7 +104,7 @@ public class EnigmaticEventHandler {
         ItemStack stack = event.getStack();
         SlotContext context = event.getSlotContext();
         if (!BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace().equals(EnigmaticLegacy.MODID)) return;
-        if (!(event.getEntity() instanceof Player player) || !CuriosApi.isStackValid(context, stack)) return;
+        if (!(event.getEntity() instanceof Player player) || !CuriosApi.isStackValid(context, stack) || !EnigmaticHandler.canUse(player, stack)) return;
         boolean worn = CuriosApi.getCuriosInventory(player).flatMap(curios -> curios.getStacksHandler(context.identifier()))
                 .filter(handler -> context.index() < handler.getSlots())
                 .filter(handler -> handler.getStacks().getStackInSlot(context.index()) == stack).isPresent();

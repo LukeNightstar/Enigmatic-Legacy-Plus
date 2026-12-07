@@ -44,13 +44,14 @@ import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Predicate;
 import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.item.component.Weapon;
 import java.util.function.Consumer;
 import java.util.ArrayList;
 import net.minecraft.world.item.ItemInstance;
 
 public class EtheriumHammer extends Item {
     public EtheriumHammer() {
-        super(IItemHelper.properties().fireResistant().tool(EtheriumProperties.TIER, EnigmaticTags.Blocks.ALL_MINEABLE, 9.0F, -3.0F, 0.0F).attributes(EtheriumProperties.createAttributes(9.0F, -3.0F, 0.03F)));
+        super(IItemHelper.properties().fireResistant().tool(EtheriumProperties.TIER, EnigmaticTags.Blocks.ALL_MINEABLE, 9.0F, -3.0F, Weapon.AXE_DISABLES_BLOCKING_FOR_SECONDS).attributes(EtheriumProperties.createAttributes(9.0F, -3.0F, 0.03F)));
     }
 
     @OnlyIn(Dist.CLIENT)

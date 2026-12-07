@@ -69,18 +69,23 @@ public abstract class MixinLivingEntity extends Entity implements ILivingEntityE
     }
 
     @Unique
+    private static boolean isUsableTotem(ItemStack stack) {
+        return stack.is(EnigmaticItems.TOTEM_OF_SPRITE) || stack.is(EnigmaticItems.TOTEM_OF_MALICE) && TotemOfMalice.getDurability(stack) > 0;
+    }
+
+    @Unique
     private static ItemStack getTotem(LivingEntity entity, DamageSource source) {
         ItemStack stack = ItemStack.EMPTY;
         for (InteractionHand hand : InteractionHand.values()) {
             ItemStack stackInHand = entity.getItemInHand(hand);
-            if ((stackInHand.is(EnigmaticItems.TOTEM_OF_MALICE) || stackInHand.is(EnigmaticItems.TOTEM_OF_SPRITE)) && CommonHooks.onLivingUseTotem(entity, source, stackInHand, hand)) {
+            if (isUsableTotem(stackInHand) && CommonHooks.onLivingUseTotem(entity, source, stackInHand, hand)) {
                 stack = stackInHand;
                 break;
             }
         }
         Optional<ICuriosItemHandler> curios = CuriosApi.getCuriosInventory(entity);
         if (curios.isPresent()) {
-            Optional<SlotResult> firstCurio = curios.get().findFirstCurio(item -> (item.is(EnigmaticItems.TOTEM_OF_MALICE) || item.is(EnigmaticItems.TOTEM_OF_SPRITE)));
+            Optional<SlotResult> firstCurio = curios.get().findFirstCurio(item -> isUsableTotem(item));
             if (firstCurio.isPresent()) stack = firstCurio.get().stack();
         }
         if (entity instanceof Player player && player.getCooldowns().isOnCooldown(stack))
@@ -137,7 +142,7 @@ public abstract class MixinLivingEntity extends Entity implements ILivingEntityE
         if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || info.getReturnValue()) return;
         if (EnigmaticHandler.isTheOne(this.self())) {
             ItemStack totem = getTotem(this.self(), source);
-            if (totem.is(EnigmaticItems.TOTEM_OF_MALICE) && TotemOfMalice.getDurability(totem) > 0) {
+            if (totem.is(EnigmaticItems.TOTEM_OF_MALICE)) {
                 TotemOfMalice.hurtAndBreak(totem, this.self());
                 totem = totem.copy();
                 if (this.self() instanceof ServerPlayer player) {
@@ -196,6 +201,7 @@ public abstract class MixinLivingEntity extends Entity implements ILivingEntityE
                 }
                 totem.consume(1, this.self());
                 info.setReturnValue(true);
+                return;
             }
         }
         ItemStack curio = EnigmaticHandler.getCurio(this.self(), EnigmaticItems.FORGER_CRYSTAL);

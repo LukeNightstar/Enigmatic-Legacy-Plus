@@ -153,7 +153,7 @@ public class LivingOde extends BaseItem {
 
         private static boolean isProtectedAnimal(LivingEntity entity, Animal animal) {
             ItemStack book = EnigmaticHandler.getItem(entity, EnigmaticItems.ODE_TO_LIVING);
-            return !book.isEmpty() && !containInList(book, animal) && !entity.is(EnigmaticTags.EntityTypes.LIVING_ODE_EXCLUDED);
+            return !book.isEmpty() && !containInList(book, animal) && !animal.is(EnigmaticTags.EntityTypes.LIVING_ODE_EXCLUDED);
         }
     }
 }

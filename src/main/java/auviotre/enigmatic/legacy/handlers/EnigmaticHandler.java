@@ -231,10 +231,9 @@ public interface EnigmaticHandler {
     static boolean hasCurio(@Nullable LivingEntity entity, ItemLike itemLike) {
         // Fork change: skip the canUse check for non-players, which have no curio slots from this mod.
         if (!(entity instanceof Player)) return false;
-        Item item = itemLike.asItem();
-        if (!canUse(entity, item.getDefaultInstance())) return false;
-        Optional<ICuriosItemHandler> curios = CuriosApi.getCuriosInventory(entity);
-        return curios.map(curiosItemHandler -> curiosItemHandler.findFirstCurio(item).isPresent()).orElse(false);
+        // Fork change: check the worn stack, not a default one. A purified cursed item is blessed only on its own stack.
+        ItemStack worn = getCurio(entity, itemLike);
+        return !worn.isEmpty() && canUse(entity, worn);
     }
 
     static ItemStack getCurio(LivingEntity entity, ItemLike item) {
@@ -267,17 +266,16 @@ public interface EnigmaticHandler {
     static ItemStack getItemRaw(@Nullable LivingEntity entity, ItemLike itemLike) {
         if (entity == null) return ItemStack.EMPTY;
         Item item = itemLike.asItem();
-        if (!canUse(entity, item.getDefaultInstance())) return ItemStack.EMPTY;
         if (entity instanceof Player player) {
             Inventory inventory = player.getInventory();
             for (int i = 0; i < inventory.getContainerSize(); i++) {
                 ItemStack stack = inventory.getItem(i);
-                if (stack.is(item.asItem())) return stack;
+                if (stack.is(item) && canUse(entity, stack)) return stack;
             }
         } else {
             for (EquipmentSlot slot : EquipmentSlot.VALUES) {
                 ItemStack stack = entity.getItemBySlot(slot);
-                if (stack.is(item.asItem())) return stack;
+                if (stack.is(item) && canUse(entity, stack)) return stack;
             }
         }
         return ItemStack.EMPTY;

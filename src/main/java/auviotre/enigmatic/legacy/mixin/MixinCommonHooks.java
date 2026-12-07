@@ -18,7 +18,6 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.neoforged.neoforge.common.CommonHooks;
-import net.neoforged.neoforge.common.loot.LootTableIdCondition;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -34,7 +33,7 @@ public class MixinCommonHooks {
         Entity entity = context.getOptionalParameter(LootContextParams.THIS_ENTITY);
         if (entity instanceof ServerPlayer player) {
             ItemStack curio = TheNecklace.getNecklace(player);
-            if (TheNecklace.Info.get(curio).effects().contains(4) && lootTableId != LootTableIdCondition.UNKNOWN_LOOT_TABLE && player.getMaxHealth() > player.getHealth() * 4) {
+            if (TheNecklace.Info.get(curio).effects().contains(4) && lootTableId.getPath().startsWith("chests/") && player.getMaxHealth() > player.getHealth() * 4) {
                 final ObjectArrayList<ItemStack> finalList = list.clone();
                 context.getResolver().get(ResourceKey.create(Registries.LOOT_TABLE, lootTableId)).ifPresent(tableRefer -> {
                     LootTable table = tableRefer.value();
@@ -45,12 +44,11 @@ public class MixinCommonHooks {
                 for (ItemStack stack : finalList) {
                     check: {
                         for (ItemStack object : objects) {
-                            if (ItemStack.isSameItem(stack, object) && object.getCount() < object.getMaxStackSize()) {
+                            if (ItemStack.isSameItemSameComponents(stack, object) && object.getCount() < object.getMaxStackSize()) {
                                 object.grow(stack.getCount());
                                 if (object.getCount() > object.getMaxStackSize()) {
                                     int n = object.getCount() - object.getMaxStackSize();
                                     object.limitSize(object.getMaxStackSize());
-                                    object.setCount(n);
                                     objects.add(stack.copyWithCount(n));
                                 }
                                 break check;
@@ -71,7 +69,7 @@ public class MixinCommonHooks {
                     list.removeIf(stack -> stack.is(EnigmaticItems.ICHOR_BOTTLE));
                     ItemStack stack = EnigmaticItems.ENCHANTED_ICHOR_BOTTLE.toStack();
                     stack.set(EnigmaticComponents.BOOLEAN, true);
-                    list.set(0, stack);
+                    list.add(stack);
                     flag = true;
                 }
             }
@@ -90,7 +88,7 @@ public class MixinCommonHooks {
                     list.removeIf(stack -> stack.is(EnigmaticItems.ASTRAL_FRUIT));
                     ItemStack stack = EnigmaticItems.ENCHANTED_ASTRAL_FRUIT.toStack();
                     stack.set(EnigmaticComponents.BOOLEAN, true);
-                    list.set(0, stack);
+                    list.add(stack);
                     flag = true;
                 }
             }

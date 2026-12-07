@@ -37,17 +37,16 @@ public class Blooming extends MobEffect {
         return ParticleTypes.CHERRY_LEAVES;
     }
 
-    public boolean applyEffectTick(LivingEntity entity, int amplifier) {
+    @Override
+    public boolean applyEffectTick(ServerLevel level, LivingEntity entity, int amplifier) {
         MobEffectInstance vine = entity.getEffect(EnigmaticEffects.VINE_BINDING);
         if (vine != null) {
             int damage = Mth.floor(1.0F + amplifier * 0.5F + vine.getAmplifier() * 0.25F);
             entity.hurt(entity.damageSources().magic(), damage);
-            if (entity.level() instanceof ServerLevel level) {
-                BlockParticleOption option = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.VINE.defaultBlockState());
-                double width = entity.getBbWidth() / 2;
-                double height = entity.getBbHeight() / 2;
-                level.sendParticles(option, entity.getX(), entity.getY(0.5), entity.getZ(), 5, width, height, width, 0);
-            }
+            BlockParticleOption option = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.VINE.defaultBlockState());
+            double width = entity.getBbWidth() / 2;
+            double height = entity.getBbHeight() / 2;
+            level.sendParticles(option, entity.getX(), entity.getY(0.5), entity.getZ(), 5, width, height, width, 0);
         }
         return true;
     }

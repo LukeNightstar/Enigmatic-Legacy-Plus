@@ -74,7 +74,9 @@ public class NightScroll extends CursedCurioItem {
     }
 
     public static float getDarkModifier(LivingEntity entity) {
-        if (entity == null || !EnigmaticHandler.canUse(entity, EnigmaticItems.NIGHT_SCROLL.toStack())) return 0.5F;
+        if (entity == null) return 0.5F;
+        ItemStack worn = EnigmaticHandler.getCurio(entity, EnigmaticItems.NIGHT_SCROLL);
+        if (!EnigmaticHandler.canUse(entity, worn.isEmpty() ? EnigmaticItems.NIGHT_SCROLL.toStack() : worn)) return 0.5F;
         if (entity.hasEffect(MobEffects.DARKNESS)) return 2.0F;
         BlockPos blockPos = entity.blockPosition().above();
         int sky = entity.level().getBrightness(LightLayer.SKY, blockPos);
