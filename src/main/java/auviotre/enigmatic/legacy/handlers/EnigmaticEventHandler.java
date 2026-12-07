@@ -16,6 +16,7 @@ import auviotre.enigmatic.legacy.packets.client.EnigmaticDataSyncPacket;
 import auviotre.enigmatic.legacy.packets.client.SlotUnlockToastPacket;
 import auviotre.enigmatic.legacy.registries.EnigmaticAttachments;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.game.ClientboundAnimatePacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
@@ -40,6 +41,7 @@ import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.monster.*;
 import net.minecraft.world.entity.monster.breeze.Breeze;
 import net.minecraft.world.entity.monster.piglin.AbstractPiglin;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.hurtingprojectile.SmallFireball;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.ItemStack;
@@ -58,6 +60,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.NotNull;
+import top.theillusivec4.curios.api.CuriosApi;
+import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.event.CurioCanEquipEvent;
 
 import java.util.function.Predicate;
@@ -91,6 +95,20 @@ public class EnigmaticEventHandler {
     @SubscribeEvent
     private static void canEquip(@NotNull CurioCanEquipEvent event) {
         if (!EnigmaticHandler.canUse(event.getEntity(), event.getStack())) event.setEquipResult(TriState.FALSE);
+    }
+
+    // 26.1.2 port: on login, Curios 15 checks every worn curio again while it is still in its slot. The rules against wearing
+    // a second one of a kind would then match the curio itself and move it to the inventory.
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    private static void keepWornCurio(@NotNull CurioCanEquipEvent event) {
+        ItemStack stack = event.getStack();
+        SlotContext context = event.getSlotContext();
+        if (!BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace().equals(EnigmaticLegacy.MODID)) return;
+        if (!(event.getEntity() instanceof Player player) || !CuriosApi.isStackValid(context, stack)) return;
+        boolean worn = CuriosApi.getCuriosInventory(player).flatMap(curios -> curios.getStacksHandler(context.identifier()))
+                .filter(handler -> context.index() < handler.getSlots())
+                .filter(handler -> handler.getStacks().getStackInSlot(context.index()) == stack).isPresent();
+        if (worn) event.setEquipResult(TriState.TRUE);
     }
 
     @SubscribeEvent

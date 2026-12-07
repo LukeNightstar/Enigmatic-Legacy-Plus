@@ -18,6 +18,7 @@
     "MixinPlayerList",
     "MixinServerPlayer",
     "compat.MixinApothMenu",
+    "compat.MixinCurioStacksHandler",
     "compat.MixinItemStackUtil",
     "compat.MixinThirstBarRenderer",
     "entity.MixinEnderDragon",
