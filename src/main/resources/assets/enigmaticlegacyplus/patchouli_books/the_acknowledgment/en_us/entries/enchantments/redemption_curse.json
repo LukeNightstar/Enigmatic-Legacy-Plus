@@ -12,7 +12,7 @@
     },
     {
       "type": "spotlight",
-      "item": "minecraft:diamond_chestplate[enchantments={levels:{'enigmaticlegacyplus:redemption_curse':1}}]",
+      "item": "minecraft:diamond_chestplate[enchantments={'enigmaticlegacyplus:redemption_curse':1}]",
       "link_recipe": false,
       "title": "book.enigmaticlegacy.entry.redemption_curse.heading.1",
       "text": "book.enigmaticlegacy.entry.redemption_curse.page.2"

@@ -18,7 +18,7 @@
     },
     {
       "type": "spotlight",
-      "item": "enigmaticlegacyplus:etherium_hammer[enchantments={levels:{'enigmaticlegacyplus:etheric_resonance':1}}]",
+      "item": "enigmaticlegacyplus:etherium_hammer[enchantments={'enigmaticlegacyplus:etheric_resonance':1}]",
       "title": "book.enigmaticlegacy.entry.etherium_hammer.heading.1",
       "text": "book.enigmaticlegacy.entry.etherium_hammer.page.3"
     },

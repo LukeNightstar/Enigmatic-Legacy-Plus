@@ -12,7 +12,7 @@
     },
     {
       "type": "spotlight",
-      "item": "minecraft:diamond_sword[enchantments={levels:{'enigmaticlegacyplus:slayer':5}}]",
+      "item": "minecraft:diamond_sword[enchantments={'enigmaticlegacyplus:slayer':5}]",
       "link_recipe": false,
       "title": "book.enigmaticlegacy.entry.slayer_enchantment.heading.1",
       "text": "book.enigmaticlegacy.entry.slayer_enchantment.page.2"

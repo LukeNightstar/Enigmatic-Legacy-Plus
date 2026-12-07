@@ -12,7 +12,7 @@
     },
     {
       "type": "spotlight",
-      "item": "minecraft:crossbow[enchantments={levels:{'enigmaticlegacyplus:ceaseless':1}}]",
+      "item": "minecraft:crossbow[enchantments={'enigmaticlegacyplus:ceaseless':1}]",
       "link_recipe": false,
       "title": "book.enigmaticlegacy.entry.ceaseless_enchantment.heading.1",
       "text": "book.enigmaticlegacy.entry.ceaseless_enchantment.page.2"

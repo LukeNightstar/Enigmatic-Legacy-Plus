@@ -1,6 +1,6 @@
 {
   "name": "book.enigmaticlegacy.entry.enigmatic_eye.name",
-  "icon": "enigmaticlegacyplus:enigmatic_eye#1{IsDormant:0}",
+  "icon": "enigmaticlegacyplus:enigmatic_eye[enigmaticlegacyplus:dormant=false]",
   "category": "enigmaticlegacyplus:relics",
   "advancement": "enigmaticlegacyplus:book/relics/enigmatic_eye",
   "priority": false,

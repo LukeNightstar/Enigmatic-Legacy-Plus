@@ -1,6 +1,25 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "enigmaticlegacyplus:item/infernal_spear"
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "firstperson_lefthand",
+          "firstperson_righthand",
+          "fixed",
+          "ground",
+          "gui"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "enigmaticlegacyplus:item/gui/infernal_spear"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "enigmaticlegacyplus:item/3d/infernal_spear"
+    }
   }
 }

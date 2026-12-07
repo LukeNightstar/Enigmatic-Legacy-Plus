@@ -18,7 +18,7 @@
     },
     {
       "type": "spotlight",
-      "item": "enigmaticlegacyplus:etherium_scythe[enchantments={levels:{'enigmaticlegacyplus:etheric_resonance':1}}]",
+      "item": "enigmaticlegacyplus:etherium_scythe[enchantments={'enigmaticlegacyplus:etheric_resonance':1}]",
       "title": "book.enigmaticlegacy.entry.etherium_scythe.heading.1",
       "text": "book.enigmaticlegacy.entry.etherium_scythe.page.3"
     },
