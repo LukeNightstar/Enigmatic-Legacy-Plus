@@ -11,19 +11,25 @@ import auviotre.enigmatic.legacy.handlers.TooltipHandler;
 import auviotre.enigmatic.legacy.registries.EnigmaticComponents;
 import auviotre.enigmatic.legacy.registries.EnigmaticEffects;
 import net.minecraft.ChatFormatting;
+import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.Stats;
 import net.minecraft.util.StringUtil;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
@@ -35,7 +41,7 @@ import java.util.ArrayList;
 public class IchorCurseBottle extends BaseDrinkableItem {
     public static final FoodProperties FOOD_PROPERTIES = new FoodProperties.Builder().alwaysEdible().build();
     public static final Consumable FOOD_PROPERTIES_CONSUMABLE = Consumables.defaultDrink()
-            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(EnigmaticEffects.ICHOR_CURSE, 9600 * 4)))
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(EnigmaticEffects.ICHOR_CURSE, 9600 * 2)))
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(EnigmaticEffects.ICHOR_CORROSION, 1200), 0.8F))
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(EnigmaticEffects.ICHOR_CORROSION, 1200), 0.4F))
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(EnigmaticEffects.ICHOR_CORROSION, 1200), 0.2F))
@@ -43,6 +49,7 @@ public class IchorCurseBottle extends BaseDrinkableItem {
 
     public IchorCurseBottle() {
         super(IItemHelper.singleProperties().craftRemainder(Items.GLASS_BOTTLE).food(FOOD_PROPERTIES, FOOD_PROPERTIES_CONSUMABLE).rarity(Rarity.RARE)
+                .component(EnigmaticComponents.INT, 2)
                 .component(EnigmaticComponents.CURSED, true)
                 .component(EnigmaticComponents.BLESSED, true)
         );
@@ -54,7 +61,7 @@ public class IchorCurseBottle extends BaseDrinkableItem {
         List<Component> list = new ArrayList<>();
         try {
             MutableComponent component = Component.translatable(EnigmaticEffects.ICHOR_CURSE.get().getDescriptionId());
-            list.add(Component.translatable("potion.withDuration", component, Component.literal(StringUtil.formatTickDuration(9600 * 4, context.tickRate()))).withStyle(ChatFormatting.RED));
+            list.add(Component.translatable("potion.withDuration", component, Component.literal(StringUtil.formatTickDuration(9600 * 2, context.tickRate()))).withStyle(ChatFormatting.RED));
             if (EnigmaticHandler.isTheBlessedOne(ClientAccess.player())) {
                 component = Component.translatable(MobEffects.ABSORPTION.value().getDescriptionId());
                 component = Component.translatable("potion.withAmplifier", component, Component.translatable("potion.potency.4"));
@@ -67,11 +74,39 @@ public class IchorCurseBottle extends BaseDrinkableItem {
         }
     }
 
-    public void onConsumed(Level level, Player player, ItemStack stack) {
-        applyConsumption(level, player, stack);
-        if (EnigmaticHandler.isTheBlessedOne(player)) {
-            player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 2400, 4));
+    public int getBarWidth(ItemStack stack) {
+        return 13 * (stack.getOrDefault(EnigmaticComponents.INT, 0) + 1) / 3;
+    }
+
+    public int getBarColor(ItemStack stack) {
+        return 0xFF8800;
+    }
+
+    public boolean isBarVisible(ItemStack stack) {
+        return stack.getOrDefault(EnigmaticComponents.INT, 0) < 2;
+    }
+
+    public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
+        if (entity instanceof Player player) {
+            ItemStackTemplate remainder = stack.getCraftingRemainder();
+            ItemStack remainingItem = remainder != null ? remainder.create() : ItemStack.EMPTY;
+            applyConsumption(level, player, stack);
+            if (EnigmaticHandler.isTheBlessedOne(player))
+                player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 2400, 4));
+
+            int count = stack.getOrDefault(EnigmaticComponents.INT, 0);
+            if (count <= 0) {
+                if (player instanceof ServerPlayer serverPlayer) CriteriaTriggers.CONSUME_ITEM.trigger(serverPlayer, stack);
+                stack.consume(1, player);
+                if (!player.hasInfiniteMaterials()) {
+                    if (stack.isEmpty()) return remainingItem;
+                    player.getInventory().add(remainingItem);
+                }
+            } else if (!player.hasInfiniteMaterials()) stack.set(EnigmaticComponents.INT, Math.max(0, count - 1));
+            player.awardStat(Stats.ITEM_USED.get(this));
         }
+        entity.gameEvent(GameEvent.DRINK);
+        return stack;
     }
 
     public boolean isFoil(ItemStack stack) {

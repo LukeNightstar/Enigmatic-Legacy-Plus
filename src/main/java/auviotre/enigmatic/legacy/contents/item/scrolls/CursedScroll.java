@@ -61,7 +61,7 @@ public class CursedScroll extends CursedCurioItem {
         damageBoost = builder.defineInRange("attackDamage", 4, 1, 20);
         miningBoost = builder.defineInRange("miningSpeed", 4, 0, 20);
         regenBoost = builder.defineInRange("regeneration", 4, 1, 20);
-        decayFactor = builder.defineInRange("decayFactor", 0.1, 0.0, 1.0);
+        decayFactor = builder.defineInRange("decayFactor", 0.1, 0.0, 0.9);
         builder.pop(2);
     }
 

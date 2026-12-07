@@ -19,7 +19,7 @@
 
 ## Modifications
 
-This repository **modifies** Auviotre's Enigmatic Legacy Plus (1.21.1-1.1.2). The modifications are:
+This repository **modifies** Auviotre's Enigmatic Legacy Plus (1.21.1-1.1.3). The modifications are:
 
 - Porting the mod from Minecraft 1.21.1 / NeoForge 21.1 to **Minecraft 26.1.2 / NeoForge 26.1.2**.
 - Updating dependencies to their 26.1.2 versions (Curios, Patchouli, JEI and compat mods).

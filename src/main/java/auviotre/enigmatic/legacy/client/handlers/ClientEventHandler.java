@@ -88,6 +88,8 @@ public class ClientEventHandler {
                 } else {
                     event.setTexture(CURSED_TOOLTIP);
                 }
+            } else if (EnigmaticHandler.isBlessedItem(stack)) {
+                event.setTexture(BLESSED_TOOLTIP);
             }
             if (stack.is(EnigmaticItems.CURSED_RING)) {
                 event.setTexture(CURSED_TOOLTIP);

@@ -18,8 +18,7 @@ import java.util.List;
 
 @OnlyIn(Dist.CLIENT)
 public class AntiqueBagScreen extends AbstractContainerScreen<AntiqueBagContainerMenu> {
-
-    public static final Identifier TEXTURE = EnigmaticLegacy.location("textures/gui/antique_bag_gui.png");
+    public static final Identifier TEXTURE = EnigmaticLegacy.location("textures/gui/antique_bag.png");
 
     public AntiqueBagScreen(AntiqueBagContainerMenu menu, Inventory inventory, Component component) {
         super(menu, inventory, component);

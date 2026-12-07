@@ -100,9 +100,9 @@ public class AntiqueBag extends BaseItem {
         }
     }
 
-    public InteractionResult use(Level world, Player player, InteractionHand hand) {
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
         player.startUsingItem(hand);
-        if (!world.isClientSide()) player.openMenu(new AntiqueBagContainerMenu.Provider());
+        if (!level.isClientSide()) player.openMenu(new AntiqueBagContainerMenu.Provider());
         return InteractionResult.SUCCESS;
     }
 

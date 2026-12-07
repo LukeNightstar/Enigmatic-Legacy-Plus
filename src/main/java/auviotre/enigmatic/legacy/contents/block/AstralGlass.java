@@ -87,7 +87,7 @@ public class AstralGlass extends TransparentBlock {
     }
 
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if (state.getValue(COLORFUL)) return InteractionResult.CONSUME;
+        if (state.getValue(COLORFUL)) return InteractionResult.TRY_WITH_EMPTY_HAND;
         if (stack.is(EnigmaticItems.ASTRAL_DUST)) {
             stack.consume(1, player);
             level.playSound(null, pos, EnigmaticSounds.ASTRAL_GLASS_CHANGE.get(), SoundSource.BLOCKS, 0.25F, 1.8F + 0.2F * level.getRandom().nextFloat());

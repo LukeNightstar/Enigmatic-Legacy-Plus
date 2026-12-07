@@ -55,7 +55,9 @@ public class AstralFruit extends BaseItem {
         List<Component> list = new ArrayList<>();
         try {
             if (this.enchanted) {
-                TooltipHandler.line(list, "tooltip.enigmaticlegacy.astralFruit");
+                if (stack.getOrDefault(EnigmaticComponents.BOOLEAN, false))
+                    TooltipHandler.line(list, "tooltip.enigmaticlegacy.astralFruit");
+                else TooltipHandler.line(list, "tooltip.enigmaticlegacy.astralFruitAlt");
                 TooltipHandler.line(list);
                 TooltipHandler.cursedOnly(list, stack);
             }
@@ -65,7 +67,7 @@ public class AstralFruit extends BaseItem {
     }
 
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
-        if (entity instanceof Player player && this.enchanted) {
+        if (entity instanceof Player player && this.enchanted && stack.getOrDefault(EnigmaticComponents.BOOLEAN, false)) {
             EnigmaticHandler.unlockSpecialSlot("ring", player, IItemHelper.getLocation(this));
         }
         return super.finishUsingItem(stack, level, entity);

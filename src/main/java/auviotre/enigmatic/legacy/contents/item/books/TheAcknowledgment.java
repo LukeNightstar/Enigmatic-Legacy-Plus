@@ -2,6 +2,7 @@ package auviotre.enigmatic.legacy.contents.item.books;
 
 import auviotre.enigmatic.legacy.EnigmaticLegacy;
 import auviotre.enigmatic.legacy.api.item.IBagContent;
+import auviotre.enigmatic.legacy.api.item.IEnigmaticBook;
 import auviotre.enigmatic.legacy.api.item.IItemHelper;
 import auviotre.enigmatic.legacy.handlers.TooltipHandler;
 import net.minecraft.ChatFormatting;
@@ -31,7 +32,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.component.TooltipDisplay;
 import java.util.function.Consumer;
 import java.util.ArrayList;
-public class TheAcknowledgment extends Item implements IBagContent {
+public class TheAcknowledgment extends Item implements IBagContent, IEnigmaticBook {
     private static final Identifier BOOK_ID = EnigmaticLegacy.location("the_acknowledgment");
 
     protected TheAcknowledgment(@NotNull Properties properties, float attackDamage, float attackSpeed) {

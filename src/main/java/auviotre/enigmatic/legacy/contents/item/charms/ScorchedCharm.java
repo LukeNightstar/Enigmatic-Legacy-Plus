@@ -51,10 +51,10 @@ import java.util.function.Consumer;
 public class ScorchedCharm extends CursedCurioItem {
     // 26.1.2 port: LiquidBlock.STABLE_SHAPE was removed (it was this shape)
     private static final VoxelShape LAVA_STABLE_SHAPE = Block.box(0.0, 0.0, 0.0, 16.0, 8.0, 16.0);
+    public static final List<LivingEntity> EQUIP_LIST = new ArrayList<>();
     public static ModConfigSpec.IntValue lavaHealAmount;
     public static ModConfigSpec.IntValue lifestealModifier;
     public static ModConfigSpec.IntValue resistanceProbability;
-    public static final List<LivingEntity> EQUIP_LIST = new ArrayList<>();
 
     public ScorchedCharm() {
         super(IItemHelper.singleProperties().fireResistant().rarity(Rarity.RARE), true);

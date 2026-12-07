@@ -9,6 +9,7 @@ import auviotre.enigmatic.legacy.handlers.EnigmaticHandler;
 import auviotre.enigmatic.legacy.handlers.TooltipHandler;
 import auviotre.enigmatic.legacy.registries.EnigmaticComponents;
 import auviotre.enigmatic.legacy.registries.EnigmaticItems;
+import auviotre.enigmatic.legacy.registries.EnigmaticTags;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.particles.ParticleTypes;
@@ -64,6 +65,7 @@ public class LivingOde extends BaseItem {
     }
 
     public static void addBlackList(ItemStack stack, LivingEntity entity) {
+        if (entity.is(EnigmaticTags.EntityTypes.LIVING_ODE_EXCLUDED)) return;
         List<String> list = new ArrayList<>(stack.getOrDefault(EnigmaticComponents.BLACKLIST, List.of()));
         String s = entity.getType().getDescriptionId();
         if (!list.contains(s)) list.add(s);
@@ -151,7 +153,7 @@ public class LivingOde extends BaseItem {
 
         private static boolean isProtectedAnimal(LivingEntity entity, Animal animal) {
             ItemStack book = EnigmaticHandler.getItem(entity, EnigmaticItems.ODE_TO_LIVING);
-            return !book.isEmpty() && !containInList(book, animal);
+            return !book.isEmpty() && !containInList(book, animal) && !entity.is(EnigmaticTags.EntityTypes.LIVING_ODE_EXCLUDED);
         }
     }
 }

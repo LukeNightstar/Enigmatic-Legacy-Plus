@@ -5,6 +5,7 @@ import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.component.Consumable;
 import auviotre.enigmatic.legacy.EnigmaticLegacy;
 import auviotre.enigmatic.legacy.api.item.IItemHelper;
+import auviotre.enigmatic.legacy.compat.CompatHandler;
 import auviotre.enigmatic.legacy.contents.attachement.EnigmaticData;
 import auviotre.enigmatic.legacy.contents.item.generic.BaseItem;
 import auviotre.enigmatic.legacy.handlers.TooltipHandler;
@@ -12,7 +13,9 @@ import auviotre.enigmatic.legacy.registries.EnigmaticAttachments;
 import auviotre.enigmatic.legacy.registries.EnigmaticTriggers;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -86,7 +89,8 @@ public class ForbiddenFruit extends BaseItem {
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         EnigmaticData data = entity.getData(EnigmaticAttachments.ENIGMATIC_DATA);
         data.setForbiddenCursed(true);
-        if (entity instanceof ServerPlayer serverPlayer) EnigmaticTriggers.ENIGMATIC_TRIGGER.get().trigger(serverPlayer, 9);
+        if (entity instanceof ServerPlayer serverPlayer)
+            EnigmaticTriggers.ENIGMATIC_TRIGGER.get().trigger(serverPlayer, 9);
         return super.finishUsingItem(stack, level, entity);
     }
 
@@ -104,7 +108,8 @@ public class ForbiddenFruit extends BaseItem {
         private static void onEffectApply(MobEffectEvent.@NotNull Applicable event) {
             if (isForbiddenCursed(event.getEntity())) {
                 MobEffectInstance effect = event.getEffectInstance();
-                if (effect != null && (effect.is(MobEffects.HUNGER) || effect.is(MobEffects.NAUSEA))) {
+                Holder<MobEffect> nourish = CompatHandler.nourishEffect();
+                if (effect != null && (effect.is(MobEffects.HUNGER) || effect.is(MobEffects.NAUSEA) || nourish != null && effect.is(nourish))) {
                     event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
                 }
             }
@@ -126,6 +131,8 @@ public class ForbiddenFruit extends BaseItem {
                 foodStats.setFoodLevel(20);
                 foodStats.saturationLevel = 0F;
                 if (player.hasEffect(MobEffects.HUNGER)) player.removeEffect(MobEffects.HUNGER);
+                Holder<MobEffect> nourish = CompatHandler.nourishEffect();
+                if (nourish != null && player.hasEffect(nourish)) player.removeEffect(nourish);
             }
         }
     }

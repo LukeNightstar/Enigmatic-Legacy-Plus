@@ -30,6 +30,7 @@ public class EnigmaticData implements ValueIOSerializable {
     private int witherKills = 0;
     private float etherealShield = 0;
     private long etheriumShieldTick = 0;
+    private int necklaceTick = 0;
     private int reviveCooldown = 0;
     private int annihilatingTick = 0;
     private int[] annihilationSweepData = new int[3];
@@ -179,6 +180,14 @@ public class EnigmaticData implements ValueIOSerializable {
         ++this.timeWithCurses;
     }
 
+    public int getNecklaceTick() {
+        return this.necklaceTick;
+    }
+
+    public void setNecklaceTick(int tick) {
+        this.necklaceTick = tick;
+    }
+
     public int getReviveCooldown() {
         return this.reviveCooldown;
     }
@@ -223,6 +232,7 @@ public class EnigmaticData implements ValueIOSerializable {
         output.putLong("EtheriumShieldTick", this.etheriumShieldTick);
         output.putLong("timeWithCurses", this.timeWithCurses);
         output.putLong("timeWithoutCurses", this.timeWithoutCurses);
+        output.putInt("necklaceTick", this.necklaceTick);
         output.putInt("reviveCooldown", this.reviveCooldown);
         output.putInt("annihilatingTick", this.annihilatingTick);
         output.putIntArray("annihilationSweepData", this.annihilationSweepData);
@@ -246,6 +256,7 @@ public class EnigmaticData implements ValueIOSerializable {
         this.etheriumShieldTick = input.getLongOr("EtheriumShieldTick", 0L);
         this.timeWithCurses = input.getLongOr("timeWithCurses", 0L);
         this.timeWithoutCurses = input.getLongOr("timeWithoutCurses", 0L);
+        this.necklaceTick = input.getIntOr("necklaceTick", 0);
         this.reviveCooldown = input.getIntOr("reviveCooldown", 0);
         this.annihilatingTick = input.getIntOr("annihilatingTick", 0);
         this.annihilationSweepData = input.getIntArray("annihilationSweepData").orElse(new int[0]);

@@ -5,7 +5,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import auviotre.enigmatic.legacy.contents.item.spellstones.other.SpellstoneSword;
-import auviotre.enigmatic.legacy.contents.item.tools.InfernalShield;
+import auviotre.enigmatic.legacy.contents.item.combat.InfernalShield;
 import auviotre.enigmatic.legacy.registries.EnigmaticComponents;
 import auviotre.enigmatic.legacy.registries.EnigmaticItems;
 import net.minecraft.world.effect.MobEffectInstance;

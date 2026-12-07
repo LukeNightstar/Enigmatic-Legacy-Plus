@@ -56,7 +56,7 @@ public class PermanentItemRenderer extends EntityRenderer<PermanentItemEntity, P
         if (stack.getItem() instanceof ISharableItem) {
             return entity.acceptors == null || !entity.acceptors.contains(player.getUUID());
         }
-        return false;
+        return stack.getItem() instanceof IPermanentCrystal && !player.getUUID().equals(entity.getOwnerId());
     }
 
     public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {

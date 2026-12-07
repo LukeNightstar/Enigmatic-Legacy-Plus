@@ -3,7 +3,7 @@ package auviotre.enigmatic.legacy.contents.item.materials;
 import auviotre.enigmatic.legacy.EnigmaticLegacy;
 import auviotre.enigmatic.legacy.api.item.IItemHelper;
 import auviotre.enigmatic.legacy.contents.item.generic.BaseCursedItem;
-import auviotre.enigmatic.legacy.contents.item.tools.ExecutionAxe;
+import auviotre.enigmatic.legacy.contents.item.combat.ExecutionAxe;
 import auviotre.enigmatic.legacy.handlers.EnigmaticHandler;
 import auviotre.enigmatic.legacy.registries.EnigmaticItems;
 import net.minecraft.server.level.ServerLevel;
@@ -33,7 +33,7 @@ public class EvilEssence extends BaseCursedItem {
         private static void onDrops(@NotNull LivingDropsEvent event) {
             LivingEntity killed = event.getEntity();
             if (killed instanceof WitherBoss && killed.level() instanceof ServerLevel level && level.getGameRules().get(GameRules.MOB_DROPS) && event.isRecentlyHit() && event.getSource().getEntity() instanceof LivingEntity attacker && EnigmaticHandler.isTheCursedOne(attacker)) {
-                int count = attacker.getRandom().nextInt(4) + 1;
+                int count = attacker.getRandom().nextInt(4) + 2;
                 int lootingLevel = ExecutionAxe.getLootingLevel(attacker, killed.level());
                 // nextInt(0) throws, so a ring with lootingBonus = 0 and no Looting would lose the drop.
                 if (lootingLevel > 0) count += attacker.getRandom().nextInt(lootingLevel);

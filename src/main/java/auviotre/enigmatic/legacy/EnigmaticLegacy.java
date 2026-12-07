@@ -4,6 +4,7 @@ import auviotre.enigmatic.legacy.client.ClientConfig;
 import auviotre.enigmatic.legacy.client.handlers.QuoteHandler;
 import auviotre.enigmatic.legacy.compat.CompatHandler;
 import auviotre.enigmatic.legacy.contents.item.charms.ScorchedCharm;
+import auviotre.enigmatic.legacy.contents.item.legacy.TheNecklace;
 import auviotre.enigmatic.legacy.contents.item.misc.SoulCrystal;
 import auviotre.enigmatic.legacy.contents.item.rings.CursedRing;
 import auviotre.enigmatic.legacy.contents.item.rings.DesolationRing;
@@ -140,6 +141,7 @@ public class EnigmaticLegacy {
         registrar.playToClient(SlotUnlockToastPacket.TYPE, SlotUnlockToastPacket.STREAM_CODEC, ClientPayloadHandler.getInstance()::handle);
         registrar.playToClient(PlayQuotePacket.TYPE, PlayQuotePacket.STREAM_CODEC, ClientPayloadHandler.getInstance()::handle);
         registrar.playToClient(SpellstoneSwordPacket.TYPE, SpellstoneSwordPacket.STREAM_CODEC, ClientPayloadHandler.getInstance()::handle);
+        registrar.playToClient(PermanentOwnerSyncPacket.TYPE, PermanentOwnerSyncPacket.STREAM_CODEC, ClientPayloadHandler.getInstance()::handle);
         registrar.playToClient(AcceptorSyncPacket.TYPE, AcceptorSyncPacket.STREAM_CODEC, ClientPayloadHandler.getInstance()::handle);
     }
 
@@ -155,6 +157,7 @@ public class EnigmaticLegacy {
             tabInsert(event, EnigmaticItems.INFERNAL_CINDER.toStack(), EnigmaticBlocks.INFERNAL_CINDER_SACK.toStack());
             tabInsert(event, EnigmaticItems.ASTRAL_DUST.toStack(), EnigmaticBlocks.ASTRAL_DUST_SACK.toStack());
             tabInsert(event, EnigmaticBlocks.ASTRAL_DUST_SACK.toStack(), EnigmaticBlocks.ASTRAL_GLASS.toStack());
+            tabInsert(event, EnigmaticBlocks.ASTRAL_GLASS.toStack(), EnigmaticBlocks.ASTRAL_GLASS_PANE.toStack());
             tabInsert(event, EnigmaticItems.COSMIC_HEART.toStack(), EnigmaticBlocks.COSMIC_CAKE.toStack());
             tabInsert(event, EnigmaticItems.RAW_ETHERIUM.toStack(), EnigmaticBlocks.ETHERIUM_ORE.toStack(), false);
             tabInsert(event, EnigmaticItems.ETHERIUM_NUGGET.toStack(), EnigmaticBlocks.ETHERIUM_BLOCK.toStack());
@@ -191,6 +194,7 @@ public class EnigmaticLegacy {
         ScorchedCharm.EQUIP_LIST.clear();
         DesolationRing.Events.BOXES.clear();
         SoulCompass.Events.LAST_SOUL_COMPASS_UPDATE.clear();
+        TheNecklace.Events.TICK_MAP.clear();
         TheCube.clearLocationCache();
         TheCube.Events.LAST_HEALTH.clear();
         ChaosElytra.Events.TICK_MAP.clear();
