@@ -61,6 +61,7 @@ This repository **modifies** Auviotre's Enigmatic Legacy Plus (1.21.1-1.1.3). Th
     off hand no longer re-resonates with it and deletes the stored spellstone.
   - Wither: Nefarious Essence now drops from a LivingDropsEvent handler instead of a mixin, so it still drops
     with mods that cancel the Wither's own death loot, such as Wither Reincarnated.
+  - Purified Necklace: its bonus to the Ring of Redemption now applies, and is not saved into the ring as the ring grows.
   - Korean translation (`ko_kr.json`).
 - The data generators (`auviotre.enigmatic.legacy.data`) are not ported and are excluded from the build; the
   generated data that was already committed is used as is.
