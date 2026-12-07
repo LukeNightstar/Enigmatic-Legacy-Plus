@@ -3,6 +3,7 @@ package auviotre.enigmatic.legacy.contents.item.generic;
 import auviotre.enigmatic.legacy.api.item.IItemHelper;
 import auviotre.enigmatic.legacy.handlers.EnigmaticHandler;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import top.theillusivec4.curios.api.CurioAttributeModifiers;
 import top.theillusivec4.curios.api.CuriosResources;
 import top.theillusivec4.curios.api.CuriosSlotTypes;
@@ -39,10 +40,9 @@ public class BaseCurioItem extends BaseItem implements ICurioItem {
     @Override
     public CurioAttributeModifiers getDefaultCurioAttributeModifiers(ItemStack stack) {
         CurioAttributeModifiers.Builder builder = CurioAttributeModifiers.builder();
-        // Curios' own default reads only the client slot list, which is empty on a dedicated server. Prefer the server
-        // list (loaded wherever a server runs, including singleplayer) and fall back to the synced client list.
-        Map<String, ISlotType> slots = CuriosSlotTypes.getItemSlotTypes(stack, false);
-        if (slots.isEmpty()) slots = CuriosSlotTypes.getItemSlotTypes(stack, true);
+        // Curios' own default reads only the client slot list, which is empty on a dedicated server. The server list only
+        // exists once a server has run in this process, so a client that joined a remote server crashes on reading it.
+        Map<String, ISlotType> slots = CuriosSlotTypes.getItemSlotTypes(stack, ServerLifecycleHooks.getCurrentServer() == null);
         for (String slot : slots.keySet()) {
             SlotContext context = new SlotContext(slot, null, -1, false, true);
             this.getAttributeModifiers(context, CuriosResources.resource(slot), stack)
