@@ -26,8 +26,9 @@ public class AcceptorSyncPacket implements CustomPacketPayload {
 
     public AcceptorSyncPacket(int entityID, Set<UUID> set) {
         this.entityID = entityID;
-        this.set = set == null ? new HashSet<>() : set;
-        this.size = set == null ? 0 : set.size();
+        // Fork change: copied, because the packet is written on the network thread while the server thread may change the set.
+        this.set = set == null ? new HashSet<>() : new HashSet<>(set);
+        this.size = this.set.size();
     }
 
     public void write(RegistryFriendlyByteBuf buf) {
