@@ -55,17 +55,18 @@ public class SpecialLootModifier extends LootModifier {
             CompoundTag data = EnigmaticHandler.getPersistedData(player);
             if (!data.contains("LootedArchitectEye") && context.getQueriedLootTableId().getPath().startsWith("chests/")) {
                 data.putBoolean("LootedArchitectEye", true);
-                list.set(0, EnigmaticItems.ENIGMATIC_EYE.toStack());
+                // Fork change: rewards are added. Writing them all to slot 0 lost one whenever a chest gave two.
+                list.add(EnigmaticItems.ENIGMATIC_EYE.toStack());
             }
 
             if (!data.contains("LootedTheNecklace") && player.experienceLevel > 30 && context.getQueriedLootTableId().getPath().startsWith("chests/")) {
                 data.putBoolean("LootedTheNecklace", true);
-                list.set(0, EnigmaticItems.THE_NECKLACE.toStack());
+                list.add(EnigmaticItems.THE_NECKLACE.toStack());
             }
 
             if (entity.level().dimension().equals(Level.NETHER) && context.getQueriedLootTableId().getPath().startsWith("chests/") && !data.getBoolean("LootedHellBladeCharm")) {
                 if (data.getFloat("HellPoint") > 100.0F) {
-                    list.set(0, EnigmaticItems.HELL_BLADE_CHARM.toStack());
+                    list.add(EnigmaticItems.HELL_BLADE_CHARM.toStack());
                     data.putBoolean("LootedHellBladeCharm", true);
                     data.remove("HellPoint");
                 }

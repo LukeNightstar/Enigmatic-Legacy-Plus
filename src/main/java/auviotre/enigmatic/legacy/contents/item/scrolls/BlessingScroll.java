@@ -14,6 +14,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -115,16 +116,18 @@ public class BlessingScroll extends CursedCurioItem {
     public static class Events {
         @SubscribeEvent(priority = EventPriority.LOW)
         private static void getAttack(@NotNull LivingIncomingDamageEvent event) {
-            if (event.getAmount() > Float.MAX_VALUE) return;
+            if (event.getAmount() >= Float.MAX_VALUE) return;
             if (event.getSource().getEntity() instanceof Player attacker && EnigmaticHandler.hasCurio(attacker, EnigmaticItems.BLESSING_SCROLL)) {
                 float rate = getCritChance(attacker) * 0.01F;
+                int sure = RedemptionRing.Helper.canUseRelic(attacker) ? Mth.floor(rate) : 0;
+                boolean lucky = attacker.getRandom().nextFloat() < rate - Mth.floor(rate);
+                // Fork change: roll first, so a hit that is no critical one does not fire the critical hit event.
+                if (sure == 0 && !lucky) return;
                 CriticalHitEvent crit = CommonHooks.fireCriticalHit(attacker, event.getEntity(), true, 1.5F);
                 if (crit.isCriticalHit()) {
                     float damageMultiplier = crit.getDamageMultiplier();
-                    float intPart = (float) Math.floor(rate);
-                    float frac = rate - intPart;
-                    float multiplier = attacker.getRandom().nextFloat() < frac ? damageMultiplier : 1.0F;
-                    for (int i = 0; RedemptionRing.Helper.canUseRelic(attacker) && i < intPart; i++)
+                    float multiplier = lucky ? damageMultiplier : 1.0F;
+                    for (int i = 0; i < sure; i++)
                         multiplier *= damageMultiplier;
                     if (multiplier > 1.0F) {
                         event.setAmount(event.getAmount() * multiplier);
@@ -135,6 +138,8 @@ public class BlessingScroll extends CursedCurioItem {
 
         @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
         private static void getAttacked(@NotNull LivingIncomingDamageEvent event) {
+            // Fork change: /kill and the void cannot be dodged.
+            if (event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
             LivingEntity entity = event.getEntity();
             if (EnigmaticHandler.hasCurio(entity, EnigmaticItems.BLESSING_SCROLL)) {
                 float multiplier = getDodge(entity) * 0.01F;
@@ -149,8 +154,9 @@ public class BlessingScroll extends CursedCurioItem {
         private static void getAttack(LivingDamageEvent.@NotNull Pre event) {
             LivingEntity entity = event.getEntity();
             if (EnigmaticHandler.hasCurio(entity, EnigmaticItems.BLESSING_SCROLL)) {
+                // Fork change: always applies, as the tooltip says, instead of with a chance equal to itself.
                 float multiplier = getResistance(entity) * 0.01F;
-                if (entity.getRandom().nextFloat() < multiplier) {
+                if (multiplier > 0) {
                     event.setNewDamage(event.getNewDamage() * (1 - multiplier));
                 }
             }

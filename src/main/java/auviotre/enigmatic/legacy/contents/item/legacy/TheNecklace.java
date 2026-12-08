@@ -138,7 +138,8 @@ public class TheNecklace extends BaseCurioItem {
 
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!stack.getOrDefault(EnigmaticComponents.BOOLEAN, true))
+        // Fork change: the menu works on the main hand's necklace.
+        if (hand != InteractionHand.MAIN_HAND || !stack.getOrDefault(EnigmaticComponents.BOOLEAN, true))
             return InteractionResultHolder.pass(stack);
         player.startUsingItem(hand);
         if (!level.isClientSide) player.openMenu(new NecklaceMenu.Provider(stack.getHoverName()));
@@ -146,11 +147,12 @@ public class TheNecklace extends BaseCurioItem {
     }
 
     public boolean overrideOtherStackedOnMe(ItemStack stack, ItemStack other, Slot slot, ClickAction action, Player player, SlotAccess access) {
-        if (action != ClickAction.PRIMARY && slot.mayPickup(player) && slot.hasItem() && !other.isEmpty()) {
+        // Fork change: nothing is accepted while an effect choice is pending, as it would count towards the next level.
+        if (action != ClickAction.PRIMARY && slot.mayPickup(player) && slot.hasItem() && !other.isEmpty() && !stack.getOrDefault(EnigmaticComponents.BOOLEAN, true)) {
             Info info = Info.get(stack);
-            if (!stack.getOrDefault(EnigmaticComponents.BOOLEAN, true) && getXpNeeded(stack) > 0 && other.is(Items.EXPERIENCE_BOTTLE)) {
+            if (getXpNeeded(stack) > 0 && other.is(Items.EXPERIENCE_BOTTLE)) {
                 other.consume(1, player);
-                stack.set(EnigmaticComponents.NECKLACE_INFO, Info.of(info.level(), info.exp() + 10, info.effects(), info.choices()));
+                stack.set(EnigmaticComponents.NECKLACE_INFO, Info.of(info.level(), info.exp() + 10, info.effects(), info.choices(), info.heart()));
                 player.playSound(EnigmaticSounds.GENERIC.get(), 1.0F, 0.9F + 0.5F * player.getRandom().nextFloat());
                 return true;
             }
@@ -305,6 +307,10 @@ public class TheNecklace extends BaseCurioItem {
                     event.setNewDamage(event.getNewDamage() * 0.8F);
                 }
             }
+            // Fork change: the effect's text also promises more damage dealt to the Wither.
+            if (entity instanceof WitherBoss && event.getSource().getEntity() instanceof LivingEntity attacker && Info.get(getNecklace(attacker)).effects().contains(5)) {
+                event.setNewDamage(event.getNewDamage() * 1.2F);
+            }
         }
 
         @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -344,13 +350,14 @@ public class TheNecklace extends BaseCurioItem {
         @SubscribeEvent
         private static void onXPOrb(PlayerXpEvent.@NotNull XpChange event) {
             ItemStack curio = getNecklace(event.getEntity());
-            if (!curio.isEmpty()) {
+            // Fork change: a finished necklace (level 3) has no use for experience.
+            if (!curio.isEmpty() && Info.get(curio).level() < 3) {
                 int amount = event.getAmount();
                 if (amount > 3) {
                     int absorb = amount / 3;
                     event.setAmount(amount - absorb);
                     Info info = Info.get(curio);
-                    curio.set(EnigmaticComponents.NECKLACE_INFO, Info.of(info.level(), info.exp() + absorb, info.effects(), info.choices()));
+                    curio.set(EnigmaticComponents.NECKLACE_INFO, Info.of(info.level(), info.exp() + absorb, info.effects(), info.choices(), info.heart()));
                 }
             }
         }

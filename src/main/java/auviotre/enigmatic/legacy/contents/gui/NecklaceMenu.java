@@ -68,9 +68,9 @@ public class NecklaceMenu extends AbstractContainerMenu {
     }
 
     public boolean clickMenuButton(Player player, int id) {
-        if (id >= 0 && id < 3) {
-            ItemStack necklace = getNecklace();
-            TheNecklace.Info info = TheNecklace.Info.get(necklace);
+        ItemStack necklace = getNecklace();
+        TheNecklace.Info info = TheNecklace.Info.get(necklace);
+        if (id >= 0 && id < info.choices().size()) {
             List<Integer> effects = new ArrayList<>(info.effects());
             effects.add(info.choices().get(id));
             necklace.set(EnigmaticComponents.NECKLACE_INFO, TheNecklace.Info.of(info.level() + 1, info.exp(), effects, List.of()));

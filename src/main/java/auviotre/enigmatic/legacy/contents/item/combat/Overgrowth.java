@@ -89,9 +89,9 @@ public class Overgrowth extends BowItem {
                         livingEntity.addEffect(new MobEffectInstance(EnigmaticEffects.VINE_BINDING, 19, 4));
                     }
                     int amplifier = Mth.floor((f - 1) * 4);
-                    if (livingEntity == entity && (effect == null || amplifier > effect.getAmplifier())) {
-                        livingEntity.removeEffect(EnigmaticEffects.VINE_BINDING);
-                        livingEntity.addEffect(new MobEffectInstance(EnigmaticEffects.VINE_BINDING, -1, amplifier));
+                    // Fork change: short and renewed while drawing. An infinite effect stayed on a player who switched slots or left.
+                    if (livingEntity == entity && (effect == null || amplifier > effect.getAmplifier() || effect.getDuration() < 5)) {
+                        livingEntity.addEffect(new MobEffectInstance(EnigmaticEffects.VINE_BINDING, 10, amplifier));
                     }
                 }
             }
