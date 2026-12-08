@@ -7,6 +7,7 @@ import auviotre.enigmatic.legacy.contents.item.generic.CursedCurioItem;
 import auviotre.enigmatic.legacy.contents.item.rings.RedemptionRing;
 import auviotre.enigmatic.legacy.handlers.EnigmaticHandler;
 import auviotre.enigmatic.legacy.handlers.TooltipHandler;
+import auviotre.enigmatic.legacy.packets.client.CritTierPacket;
 import auviotre.enigmatic.legacy.registries.EnigmaticComponents;
 import auviotre.enigmatic.legacy.registries.EnigmaticItems;
 import net.minecraft.ChatFormatting;
@@ -43,6 +44,8 @@ public class BlessingScroll extends CursedCurioItem {
     public static ModConfigSpec.IntValue resistance;
     public static ModConfigSpec.IntValue dodge;
     public static ModConfigSpec.DoubleValue decayFactor;
+    // Fork change: every full 100% of critical chance is one tier: yellow, orange, red.
+    public static final int MAX_CRIT_TIER = 3;
 
     public BlessingScroll() {
         super(IItemHelper.singleProperties().rarity(Rarity.RARE).component(EnigmaticComponents.BLESSED, true));
@@ -62,7 +65,7 @@ public class BlessingScroll extends CursedCurioItem {
         double luck = entity.getAttributeValue(Attributes.LUCK);
         boolean bless = RedemptionRing.Helper.canUseRelic(entity);
         float crit = Mth.floor(Math.pow(luck * luckyCrit.get(), 1 - decayFactor.get() / 2) * 10) * 0.1F;
-        return crit * (bless ? 1.25F : 1.0F);
+        return Math.min(crit * (bless ? 1.25F : 1.0F), MAX_CRIT_TIER * 100.0F);
     }
 
     public static float getResistance(LivingEntity entity) {
@@ -96,9 +99,7 @@ public class BlessingScroll extends CursedCurioItem {
             TooltipHandler.line(list, "tooltip.enigmaticlegacy.blessingScroll3", ChatFormatting.GOLD, dodge.get() + "%");
             TooltipHandler.line(list);
             TooltipHandler.line(list, "tooltip.enigmaticlegacy.blessingScroll4");
-            if (bless) {
-                TooltipHandler.line(list, "tooltip.enigmaticlegacy.blessingScroll5");
-            }
+            TooltipHandler.line(list, "tooltip.enigmaticlegacy.blessingScroll5");
         } else TooltipHandler.holdShift(list);
         if (player != null && ItemStack.isSameItemSameComponents(stack, EnigmaticHandler.getCurio(player, this))) {
             TooltipHandler.line(list);
@@ -119,21 +120,26 @@ public class BlessingScroll extends CursedCurioItem {
             if (event.getAmount() >= Float.MAX_VALUE) return;
             if (event.getSource().getEntity() instanceof Player attacker && EnigmaticHandler.hasCurio(attacker, EnigmaticItems.BLESSING_SCROLL)) {
                 float rate = getCritChance(attacker) * 0.01F;
-                int sure = RedemptionRing.Helper.canUseRelic(attacker) ? Mth.floor(rate) : 0;
-                boolean lucky = attacker.getRandom().nextFloat() < rate - Mth.floor(rate);
+                int tier = Mth.floor(rate);
+                if (attacker.getRandom().nextFloat() < rate - tier) tier++;
                 // Fork change: roll first, so a hit that is no critical one does not fire the critical hit event.
-                if (sure == 0 && !lucky) return;
+                if (tier == 0) return;
                 CriticalHitEvent crit = CommonHooks.fireCriticalHit(attacker, event.getEntity(), true, 1.5F);
                 if (crit.isCriticalHit()) {
-                    float damageMultiplier = crit.getDamageMultiplier();
-                    float multiplier = lucky ? damageMultiplier : 1.0F;
-                    for (int i = 0; i < sure; i++)
-                        multiplier *= damageMultiplier;
+                    // Fork change: each tier adds the critical bonus once more, instead of multiplying by it again.
+                    float multiplier = 1.0F + tier * (crit.getDamageMultiplier() - 1.0F);
                     if (multiplier > 1.0F) {
                         event.setAmount(event.getAmount() * multiplier);
+                        CritTierPacket.send(attacker, event.getEntity(), tier);
                     }
                 }
             }
+        }
+
+        // Fork change: a jump critical shows as a yellow number. The scroll's own criticals pass here too, before their tier is sent.
+        @SubscribeEvent(priority = EventPriority.LOWEST)
+        private static void showVanillaCrit(@NotNull CriticalHitEvent event) {
+            if (event.isCriticalHit()) CritTierPacket.send(event.getEntity(), event.getTarget(), 1);
         }
 
         @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)

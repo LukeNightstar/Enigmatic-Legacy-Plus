@@ -39,6 +39,18 @@ repositories {
             includeGroup "curse.maven"
         }
     }
+    maven {
+        url "https://api.modrinth.com/maven"
+        content {
+            includeGroup "maven.modrinth"
+        }
+    }
+    maven {
+        url "https://maven.su5ed.dev/releases"
+        content {
+            includeGroup "org.sinytra.forgified-fabric-api"
+        }
+    }
 }
 
 base {
@@ -133,6 +145,11 @@ dependencies {
     implementation "curse.maven:sodium-394468:6382651"
     implementation "curse.maven:irisshaders-455508:6661598"
     // compat
+    // Immersive Damage Indicators and what its API exposes (Fork change)
+    compileOnly "maven.modrinth:immersive-damage-indicators:pGTwkb3r"
+    compileOnly "maven.modrinth:immersive-messages-api:VMWHOnc1"
+    compileOnly("org.sinytra.forgified-fabric-api:fabric-api-base:0.4.42+d1308dedd1") { transitive = false }
+
     implementation "curse.maven:thirst-was-reclaimed-884742:8852248"
 
     implementation "curse.maven:sophisticated-backpacks-422301:8084526"

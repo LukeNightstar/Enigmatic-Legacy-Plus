@@ -145,6 +145,7 @@ public class EnigmaticLegacy {
         registrar.playToClient(SpellstoneSwordPacket.TYPE, SpellstoneSwordPacket.STREAM_CODEC, ClientPayloadHandler.getInstance()::handle);
         registrar.playToClient(PermanentOwnerSyncPacket.TYPE, PermanentOwnerSyncPacket.STREAM_CODEC, ClientPayloadHandler.getInstance()::handle);
         registrar.playToClient(AcceptorSyncPacket.TYPE, AcceptorSyncPacket.STREAM_CODEC, ClientPayloadHandler.getInstance()::handle);
+        registrar.playToClient(CritTierPacket.TYPE, CritTierPacket.STREAM_CODEC, ClientPayloadHandler.getInstance()::handle);
     }
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {

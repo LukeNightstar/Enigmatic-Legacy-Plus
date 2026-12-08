@@ -2,6 +2,7 @@ package auviotre.enigmatic.legacy.compat;
 
 import auviotre.enigmatic.legacy.EnigmaticLegacy;
 import auviotre.enigmatic.legacy.compat.appleskin.AppleSkinCompatHandler;
+import auviotre.enigmatic.legacy.compat.immersivedamage.DamageNumberColors;
 import auviotre.enigmatic.legacy.compat.thirst.ThirstCompatHandler;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
@@ -33,6 +34,8 @@ public class CompatHandler {
             EnigmaticLegacy.LOGGER.info("Thirst Compat.");
             NeoForge.EVENT_BUS.register(new ThirstCompatHandler());
         }
+        // Fork change
+        if (isLoaded("immersivedamageindicators") && FMLEnvironment.dist.isClient()) DamageNumberColors.register();
         if (isLoaded("farmersdelight")) NourishEffect = ModEffects.NOURISHMENT;
     }
 }

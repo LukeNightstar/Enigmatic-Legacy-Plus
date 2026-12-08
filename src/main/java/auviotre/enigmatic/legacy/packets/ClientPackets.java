@@ -3,6 +3,8 @@ package auviotre.enigmatic.legacy.packets;
 import auviotre.enigmatic.legacy.EnigmaticLegacy;
 import auviotre.enigmatic.legacy.client.Quote;
 import auviotre.enigmatic.legacy.client.screen.toast.SlotUnlockedToast;
+import auviotre.enigmatic.legacy.compat.CompatHandler;
+import auviotre.enigmatic.legacy.compat.immersivedamage.DamageNumberColors;
 import auviotre.enigmatic.legacy.contents.entity.misc.PermanentItemEntity;
 import auviotre.enigmatic.legacy.packets.client.*;
 import auviotre.enigmatic.legacy.registries.EnigmaticAttachments;
@@ -327,5 +329,9 @@ public class ClientPackets {
                 itemEntity.acceptors = packet.set;
             }
         }
+    }
+
+    public static void handle(CritTierPacket packet) {
+        if (CompatHandler.isLoaded("immersivedamageindicators")) DamageNumberColors.add(packet);
     }
 }

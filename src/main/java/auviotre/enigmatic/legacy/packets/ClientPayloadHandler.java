@@ -85,4 +85,8 @@ public class ClientPayloadHandler {
     public void handle(final AcceptorSyncPacket data, final IPayloadContext ctx) {
         handle(ctx, () -> ClientPackets.handle(data));
     }
+
+    public void handle(final CritTierPacket data, final IPayloadContext ctx) {
+        handle(ctx, () -> ClientPackets.handle(data));
+    }
 }
