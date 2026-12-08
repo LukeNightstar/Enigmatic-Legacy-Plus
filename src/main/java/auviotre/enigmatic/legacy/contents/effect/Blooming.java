@@ -7,6 +7,8 @@ import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -56,7 +58,16 @@ public class Blooming extends MobEffect {
         return duration % (amplifier > 4 ? 15 : 20) == 0;
     }
 
-    public static void makeBloom(LivingEntity target, MobEffectInstance instance) {
+    // MobEffectEvent fires while the game iterates over the target's effects. The bloom changes them, so it has to
+    // wait. MinecraftServer#execute would run it at once on the server thread.
+    private static void scheduleBloom(LivingEntity target, MobEffectInstance instance) {
+        if (!(target.level() instanceof ServerLevel level)) return;
+        MinecraftServer server = level.getServer();
+        MobEffectInstance vine = target.getEffect(EnigmaticEffects.VINE_BINDING);
+        server.tell(new TickTask(server.getTickCount(), () -> makeBloom(target, instance, vine)));
+    }
+
+    private static void makeBloom(LivingEntity target, MobEffectInstance instance, MobEffectInstance vine) {
         if (!(target.level() instanceof ServerLevel level)) return;
 
         int amplifier = instance.getAmplifier();
@@ -71,7 +82,6 @@ public class Blooming extends MobEffect {
         level.playSound(null, target.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1.0F, 2.0F);
 
         List<LivingEntity> entities = level.getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(radius), LivingEntity::isAlive);
-        MobEffectInstance vine = target.getEffect(EnigmaticEffects.VINE_BINDING);
         if (vine != null) damage = damage * (1 + vine.getAmplifier() * 0.2F);
         for (LivingEntity entity : entities) {
             if (entity == target) {
@@ -115,7 +125,7 @@ public class Blooming extends MobEffect {
         public static void onEffectExpired(MobEffectEvent.@NotNull Expired event) {
             MobEffectInstance instance = event.getEffectInstance();
             if (instance != null && instance.is(EnigmaticEffects.BLOOMING)) {
-                makeBloom(event.getEntity(), instance);
+                scheduleBloom(event.getEntity(), instance);
             }
         }
 
@@ -123,7 +133,7 @@ public class Blooming extends MobEffect {
         public static void onEffectExpired(MobEffectEvent.@NotNull Remove event) {
             MobEffectInstance instance = event.getEffectInstance();
             if (instance != null && instance.is(EnigmaticEffects.BLOOMING)) {
-                makeBloom(event.getEntity(), instance);
+                scheduleBloom(event.getEntity(), instance);
             }
         }
     }
