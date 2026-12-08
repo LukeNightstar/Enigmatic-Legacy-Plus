@@ -33,7 +33,7 @@ public class MixinCommonHooks {
         Entity entity = context.getParamOrNull(LootContextParams.THIS_ENTITY);
         if (entity instanceof ServerPlayer player) {
             ItemStack curio = TheNecklace.getNecklace(player);
-            if (TheNecklace.Info.get(curio).effects().contains(4) && lootTableId.getPath().startsWith("chests/") && player.getMaxHealth() > player.getHealth() * 4) {
+            if (TheNecklace.Info.get(curio).effects().contains(4) && lootTableId != null && lootTableId.getPath().startsWith("chests/") && player.getMaxHealth() > player.getHealth() * 4) {
                 final ObjectArrayList<ItemStack> finalList = list.clone();
                 context.getResolver().get(Registries.LOOT_TABLE, ResourceKey.create(Registries.LOOT_TABLE, lootTableId)).ifPresent(tableRefer -> {
                     LootTable table = tableRefer.value();
