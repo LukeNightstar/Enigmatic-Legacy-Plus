@@ -37,6 +37,24 @@ This branch **modifies** Auviotre's Enigmatic Legacy Plus (1.21.1-1.1.3). The mo
 - Wither: Nefarious Essence now drops from a LivingDropsEvent handler instead of a mixin, so it still drops with
   mods that cancel the Wither's own death loot, such as Wither Reincarnated.
 - Purified Necklace: its bonus to the Ring of Redemption now applies, and is not saved into the ring as the ring grows.
+- Scroll of Miracles: every full 100% of critical chance is a tier (three at most), and each tier adds the critical bonus
+  once more. The chance stops at 300%. Bearers of the Ring of the Seven Curses no longer lose every full 100%.
+  With Immersive Damage Indicators installed, damage numbers show the tier (yellow, orange, red).
+- Scroll of Miracles: the stated damage reduction always applies, and `/kill` and the void cannot be dodged.
+- Nature, Twisted and Purified Necklaces: adding experience keeps the stored heart, a finished necklace no longer takes
+  experience, nothing is accepted while an effect choice is pending, the menu only opens from the main hand, the loot
+  effect is limited to chests and no longer loses items or crashes on loot tables without an id, and the missing damage
+  bonus against the Wither is added.
+- Cursed items purified by the Purified Ichor Sprite now work for a blessed player. The sprite no longer overwrites the
+  item it holds or heals forever.
+- Totem of Crystal Sprite: no longer also spends a Flawless Forging Gem's save, and an empty Totem of Malice no longer
+  blocks it.
+- Overgrowth no longer leaves an endless Vine Binding on its user, and drinking milk with Blooming no longer disconnects
+  the player.
+- Ode to Living Beings checks the animal, not the player, for its exclusions.
+- Death crystals and Hearts of the Abyss stay visible after they are reloaded, and syncing who may see them can no longer
+  disconnect a client.
+- Chests that give two one-time rewards give both.
 - Korean translation (`ko_kr.json`), and the Eldritch Amulet tooltip updated in the other languages.
 - A native [EMI](https://modrinth.com/mod/emi) plugin (`compat/emi`): Spellstone Crafting and Tainting categories,
   the Annihilating Sword recipe and recipe filling for the Spellstone Table, so these show in EMI without JEI.
@@ -55,6 +73,8 @@ Every individual change is recorded in the git history of the `1.21.1-fork` bran
 Compatibility with other mods that this fork adds or improves:
 
 - [EMI](https://modrinth.com/mod/emi): native plugin, see Modifications above.
+- [Immersive Damage Indicators](https://modrinth.com/mod/immersive-damage-indicators): critical hits color the damage
+  numbers, see Modifications above.
 - [Better Combat](https://modrinth.com/mod/better-combat): the Spellstone Sword and Annihilating Sword have weapon
   attributes.
 - [Wither Reincarnated](https://modrinth.com/mod/wither-reincarnated): Nefarious Essence drops again when it is
