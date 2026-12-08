@@ -37,6 +37,7 @@ import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.sensing.Sensor;
 import net.minecraft.world.entity.ai.sensing.SensorType;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.schedule.Activity;
@@ -145,6 +146,7 @@ public class IchorSprite extends PathfinderMob implements TraceableEntity {
             LivingEntity owner = this.getOwner();
             if (this.level() instanceof ServerLevel level && this.tickCount > 24 && (owner == null || !owner.isAlive())) {
                 level.sendParticles(ParticleTypes.EXPLOSION, this.getX(), this.getY(), this.getZ(), 1, 0, 0, 0, 0);
+                this.dropHeldItem();
                 this.discard();
             }
         }
@@ -188,6 +190,26 @@ public class IchorSprite extends PathfinderMob implements TraceableEntity {
             }
         }
         return super.hurt(source, amount * 0.5F);
+    }
+
+    // Fork change: the item the owner gave is dropped when the sprite dies or loses its owner, instead of being lost.
+    // It does not despawn, as the owner may be offline or in another dimension.
+    private void dropHeldItem() {
+        ItemStack stack = this.getMainHandItem();
+        if (stack.isEmpty() || !(this.level() instanceof ServerLevel)) return;
+        this.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+        ItemEntity item = this.spawnAtLocation(stack);
+        if (item != null) item.setUnlimitedLifetime();
+    }
+
+    public void die(DamageSource source) {
+        this.dropHeldItem();
+        super.die(source);
+    }
+
+    // Fork change: the sprite does not despawn far from players while it holds an item.
+    public boolean requiresCustomPersistence() {
+        return super.requiresCustomPersistence() || !this.getMainHandItem().isEmpty();
     }
 
     protected void tickDeath() {

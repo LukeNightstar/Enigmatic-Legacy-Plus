@@ -1236,7 +1236,7 @@
   "tooltip.enigmaticlegacy.blessingScroll2": "§6+%1$s §dDamage Reduction",
   "tooltip.enigmaticlegacy.blessingScroll3": "§6+%1$s §dDodge Chance",
   "tooltip.enigmaticlegacy.blessingScroll4": "§5These traits scale with your§d Luck§5 attribute.",
-  "tooltip.enigmaticlegacy.blessingScroll5": "§5Critical hits can turn §6orange§5 past 100%% crit chance, and §cred§5 past 200%%.",
+  "tooltip.enigmaticlegacy.blessingScroll5": "§5Critical hits grow stronger past 100%% crit chance (§6orange§5, then §cred§5), up to 300%%.",
   "tooltip.enigmaticlegacy.blessingScroll6": "§dCurrent traits:",
 
   "tooltip.enigmaticlegacy.abyssalHeart1": "§5It is alive. It is watching. Never before have",
