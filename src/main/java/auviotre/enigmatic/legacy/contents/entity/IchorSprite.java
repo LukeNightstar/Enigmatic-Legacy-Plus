@@ -148,7 +148,7 @@ public class IchorSprite extends PathfinderMob implements TraceableEntity {
                 level.sendParticles(ParticleTypes.EXPLOSION, this.getX(), this.getY(), this.getZ(), 1, 0, 0, 0, 0);
                 this.dropHeldItem();
                 this.discard();
-            }
+            } else if (owner != null && owner.level() != this.level()) this.dropHeldItem();
         }
         super.aiStep();
     }
@@ -194,7 +194,8 @@ public class IchorSprite extends PathfinderMob implements TraceableEntity {
     }
 
     // Fork change: the item the owner gave is dropped when the sprite dies or loses its owner, instead of being lost.
-    // It does not despawn, as the owner may be offline or in another dimension.
+    // It does not despawn, as the owner may be offline or in another dimension. A sprite whose owner changes dimension stays
+    // and only drops the item, so it is still there when the owner comes back.
     private void dropHeldItem() {
         ItemStack stack = this.getMainHandItem();
         if (stack.isEmpty() || !(this.level() instanceof ServerLevel server)) return;
