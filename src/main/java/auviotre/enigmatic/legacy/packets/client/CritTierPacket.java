@@ -23,7 +23,8 @@ public record CritTierPacket(int entityID, int tier) implements CustomPacketPayl
     );
 
     public static void send(Player attacker, Entity target, int tier) {
-        if (attacker instanceof ServerPlayer player) {
+        // The channel is optional, so a client with an older version of the mod lacks it and sending to it would throw. A fake player has no channel to ask.
+        if (attacker instanceof ServerPlayer player && !player.isFakePlayer() && player.connection.hasChannel(TYPE)) {
             Entity entity = target instanceof PartEntity<?> part ? part.getParent() : target;
             PacketDistributor.sendToPlayer(player, new CritTierPacket(entity.getId(), tier));
         }
