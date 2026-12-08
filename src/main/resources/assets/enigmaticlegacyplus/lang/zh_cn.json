@@ -1236,7 +1236,7 @@
   "tooltip.enigmaticlegacy.blessingScroll2": "§6+%1$s §d伤害减免",
   "tooltip.enigmaticlegacy.blessingScroll3": "§6+%1$s §d闪避率",
   "tooltip.enigmaticlegacy.blessingScroll4": "§5这些效果将随你的§d幸运§5属性值而增长",
-  "tooltip.enigmaticlegacy.blessingScroll5": "§5单次伤害可以重复触发暴击",
+  "tooltip.enigmaticlegacy.blessingScroll5": "§5暴击率超过100%%后暴击会变得更强，上限为300%%",
   "tooltip.enigmaticlegacy.blessingScroll6": "§d当前效果:",
 
   "tooltip.enigmaticlegacy.abyssalHeart1": "§5此物超脱三界、亵渎至极、不可理解，令万物陷入癫狂",

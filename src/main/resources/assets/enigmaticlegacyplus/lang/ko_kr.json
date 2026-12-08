@@ -1170,7 +1170,7 @@
   "tooltip.enigmaticlegacy.blessingScroll2": "§6+%1$s §d피해 감소",
   "tooltip.enigmaticlegacy.blessingScroll3": "§6+%1$s §d회피 확률",
   "tooltip.enigmaticlegacy.blessingScroll4": "§5이 특성들은 §d행운§5 속성에 비례합니다.",
-  "tooltip.enigmaticlegacy.blessingScroll5": "§5한 번의 피해에서 치명타가 여러 번 발동할 수 있습니다.",
+  "tooltip.enigmaticlegacy.blessingScroll5": "§5치명타 확률이 100%%를 넘으면 치명타가 더 강해집니다. (최대 300%%)",
   "tooltip.enigmaticlegacy.blessingScroll6": "§d현재 특성:",
 
   "tooltip.enigmaticlegacy.abyssalHeart1": "§5이것은 살아있고, 지켜보는 중입니다. 이 영역이",
