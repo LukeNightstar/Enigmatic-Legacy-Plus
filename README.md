@@ -70,9 +70,9 @@ This repository **modifies** Auviotre's Enigmatic Legacy Plus (1.21.1-1.1.3). Th
   - Nature, Twisted and Purified Necklaces: adding experience keeps the stored heart, a finished necklace no longer takes
     experience, nothing is accepted while an effect choice is pending, the menu only opens from the main hand, the loot
     effect is limited to chests and no longer loses items or crashes on loot tables without an id, and the missing damage
-    bonus against the Wither is added.
+    bonus against the Wither is added. A necklace that already lost its stored heart takes a heart again.
   - Cursed items purified by the Purified Ichor Sprite now work for a blessed player. The sprite no longer overwrites the
-    item it holds or heals forever.
+    item it holds or heals forever, and drops that item when it dies or loses its owner.
   - Totem of Crystal Sprite: no longer also spends a Flawless Forging Gem's save, and an empty Totem of Malice no longer
     blocks it.
   - Overgrowth no longer leaves an endless Vine Binding on its user, and drinking milk with Blooming no longer disconnects

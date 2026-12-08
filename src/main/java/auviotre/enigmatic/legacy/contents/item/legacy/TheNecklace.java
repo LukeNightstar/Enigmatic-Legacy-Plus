@@ -223,6 +223,11 @@ public class TheNecklace extends BaseCurioItem {
     public void inventoryTick(ItemStack stack, ServerLevel level, Entity entity, @Nullable EquipmentSlot slotId) {
         Info info = Info.get(stack);
         int index = stack.getOrDefault(EnigmaticComponents.INT, 0);
+        // Fork change: gaining experience used to erase the stored heart, and such a necklace could not be finished. It takes a heart again.
+        if (info.level() == 2 && index > 0 && !GenericNecklace.isHeart(BuiltInRegistries.ITEM.getValue(Identifier.parse(info.heart())))) {
+            stack.set(EnigmaticComponents.INT, 0);
+            return;
+        }
         int needed = getXpNeeded(stack);
         if (info.level() > 2 || needed > 0) return;
         if (info.level() < 2 && index >= UPGRADE_INGREDIENTS.get(info.level()).size() - 1) {
