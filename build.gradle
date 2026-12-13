@@ -59,6 +59,23 @@ base {
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
+// Dev-only mod that drives the client from /eldev (tools/dev.sh). It never goes into the release jar, see the check on the jar task.
+sourceSets {
+    devhooks {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
+configurations {
+    devhooksImplementation.extendsFrom implementation
+    devhooksCompileOnly.extendsFrom compileOnly
+}
+
+// tools/dev.sh and the dev client's quick-play address read the same variable, so both always use the same ports.
+def devPortOffset = providers.environmentVariable('EL_PORT_OFFSET').orElse('0').get().toInteger()
+def devServerPort = 25885 + 2 * devPortOffset
+
 neoForge {
     version = project.neo_version
 
@@ -69,40 +86,64 @@ neoForge {
         minecraftVersion = project.parchment_minecraft_version
     }
 
+    addModdingDependenciesTo sourceSets.devhooks
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+        enigmaticlegacyplus_dev {
+            sourceSet(sourceSets.devhooks)
+        }
+    }
+
     runs {
         client {
             client()
 
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            loadedMods = [mods."${mod_id}"]
         }
 
         server {
             server()
             programArgument '--nogui'
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            loadedMods = [mods."${mod_id}"]
         }
 
         gameTestServer {
             type = "gameTestServer"
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            loadedMods = [mods."${mod_id}"]
         }
 
         data {
             data()
 
             programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+            loadedMods = [mods."${mod_id}"]
         }
 
-        configureEach {
+        // The runs of tools/dev.sh: the client joins the dev server, and both load the dev driver.
+        devClient {
+            client()
+            gameDirectory = project.file('runs/client')
+            programArguments.addAll('--quickPlayMultiplayer', "127.0.0.1:${devServerPort}".toString())
+            loadedMods = [mods."${mod_id}", mods.enigmaticlegacyplus_dev]
+        }
+
+        devServer {
+            server()
+            gameDirectory = project.file('runs/server')
+            programArgument '--nogui'
+            loadedMods = [mods."${mod_id}", mods.enigmaticlegacyplus_dev]
+        }
+
+        configureEach { run ->
             systemProperty 'forge.logging.markers', 'REGISTRIES'
 
-            logLevel = org.slf4j.event.Level.DEBUG
-        }
-    }
-
-    mods {
-        "${mod_id}" {
-            sourceSet(sourceSets.main)
+            logLevel = run.name.startsWith('dev') ? org.slf4j.event.Level.INFO : org.slf4j.event.Level.DEBUG
         }
     }
 }
@@ -198,6 +239,40 @@ publishing {
     repositories {
         maven {
             url "file://${project.projectDir}/repo"
+        }
+    }
+}
+
+// Fails the build, and deletes the jar, when anything of the dev-only mod is in it.
+def devPackagePath = "${mod_group_id}.dev".replace('.', '/') + '/'
+def devResourceRoot = file('src/devhooks/resources')
+tasks.named('jar', Jar) {
+    def jarFile = archiveFile
+    doLast {
+        def file = jarFile.get().asFile
+        def devResources = []
+        if (devResourceRoot.exists()) {
+            devResourceRoot.eachFileRecurse(groovy.io.FileType.FILES) { devResources << devResourceRoot.toPath().relativize(it.toPath()).toString().replace(File.separator, '/') }
+        }
+        // The release jar has its own META-INF/neoforge.mods.toml, so that path alone is not a leak. Its content is checked below.
+        devResources.remove('META-INF/neoforge.mods.toml')
+        def leaks = []
+        new java.util.zip.ZipFile(file).withCloseable { zip ->
+            zip.entries().each { entry ->
+                if (entry.name.startsWith(devPackagePath) || devResources.contains(entry.name)) {
+                    leaks << entry.name
+                }
+            }
+            def toml = zip.getEntry('META-INF/neoforge.mods.toml')
+            if (toml == null) {
+                leaks << 'META-INF/neoforge.mods.toml is missing'
+            } else if (zip.getInputStream(toml).getText('UTF-8').contains('enigmaticlegacyplus_dev')) {
+                leaks << 'META-INF/neoforge.mods.toml names enigmaticlegacyplus_dev'
+            }
+        }
+        if (leaks) {
+            file.delete()
+            throw new GradleException("${file.name} contains dev-only content and was deleted:\n  ${leaks.join('\n  ')}")
         }
     }
 }

@@ -1,0 +1,21 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="enigmaticlegacyplus_dev"
+version="0.1.0"
+displayName="Enigmatic Legacy+ Dev Driver"
+description='''
+Dev runs only. Drives the client from /eldev so verification needs no OS input.
+'''
+
+[[mixins]]
+config="enigmaticlegacyplus_dev.mixins.json"
+
+[[dependencies.enigmaticlegacyplus_dev]]
+    modId="enigmaticlegacyplus"
+    type="required"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
