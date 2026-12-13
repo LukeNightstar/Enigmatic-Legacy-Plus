@@ -14,6 +14,9 @@ public final class SoundLog {
     private SoundLog() {}
 
     public static synchronized void record(SoundInstance instance) {
+        // play returns without resolving the instance when the engine is not loaded, canPlaySound() is false (a
+        // silent entity) or the play event drops or replaces it. Such an instance has no volume or pitch to read.
+        if (instance.getSound() == null) return;
         JsonObject entry = new JsonObject();
         entry.addProperty("id", instance.getLocation().toString());
         entry.addProperty("volume", instance.getVolume());
