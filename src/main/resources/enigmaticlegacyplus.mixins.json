@@ -44,6 +44,7 @@
     "MixinWorldListEntry",
     "accessor.EffectInstanceAccessor",
     "accessor.PostChainAccessor",
+    "client.MixinClientPacketListener",
     "client.MixinEntityRenderer",
     "client.MixinGameRenderer",
     "client.MixinItemRenderer",

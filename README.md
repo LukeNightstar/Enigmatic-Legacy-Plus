@@ -55,6 +55,9 @@ This branch **modifies** Auviotre's Enigmatic Legacy Plus (1.21.1-1.1.3). The mo
 - Death crystals and Hearts of the Abyss stay visible after they are reloaded, and syncing who may see them can no longer
   disconnect a client.
 - Chests that give two one-time rewards give both.
+- Flight items (Gift of the Heaven, Grace of the Creator, Revival Leaves, Heart of Creation, Spelltuner) also raise the
+  client's `mayfly` ability flag while they grant flight, so client mods that read it see the player as able to fly.
+  The server's abilities are unchanged.
 - Korean translation (`ko_kr.json`), and the Eldritch Amulet tooltip updated in the other languages.
 - A native [EMI](https://modrinth.com/mod/emi) plugin (`compat/emi`): Spellstone Crafting and Tainting categories,
   the Annihilating Sword recipe and recipe filling for the Spellstone Table, so these show in EMI without JEI.
@@ -77,6 +80,8 @@ Compatibility with other mods that this fork adds or improves:
   numbers, see Modifications above.
 - [Better Combat](https://modrinth.com/mod/better-combat): the Spellstone Sword and Annihilating Sword have weapon
   attributes.
+- Punchy! Moves: the creative flight animation plays while flying with a flight item (see Modifications above). The
+  same goes for any client mod that reads the `mayfly` ability flag.
 - [Wither Reincarnated](https://modrinth.com/mod/wither-reincarnated): Nefarious Essence drops again when it is
   installed (it cancels the Wither's own death loot, which the essence drop used to hook into).
 
