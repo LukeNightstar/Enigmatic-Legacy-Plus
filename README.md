@@ -81,6 +81,8 @@ This repository **modifies** Auviotre's Enigmatic Legacy Plus (1.21.1-1.1.3). Th
   - Death crystals and Hearts of the Abyss stay visible after they are reloaded, and syncing who may see them can no longer
     disconnect a client.
   - Chests that give two one-time rewards give both.
+  - Spellstone Huts: when the Spellstone Table is swapped for an enchanting table, its block entity is removed too, so
+    new chunks no longer log "Trying to set block entity" warnings or "Failed to create block entity" errors for it.
   - Korean translation (`ko_kr.json`).
 - The data generators (`auviotre.enigmatic.legacy.data`) are not ported and are excluded from the build; the
   generated data that was already committed is used as is.
