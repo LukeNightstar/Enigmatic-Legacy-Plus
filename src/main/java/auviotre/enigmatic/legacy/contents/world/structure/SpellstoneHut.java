@@ -82,8 +82,12 @@ public class SpellstoneHut extends Structure {
         protected void handleDataMarker(String metadata, BlockPos pos, ServerLevelAccessor level, RandomSource random, BoundingBox box) {
             if ("Table".equals(metadata)) {
                 level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
-                if (box.isInside(pos.below()) && random.nextFloat() < 0.6F) {
-                    level.setBlock(pos.below(), Blocks.ENCHANTING_TABLE.defaultBlockState(), Block.UPDATE_ALL);
+                BlockPos tablePos = pos.below();
+                if (box.isInside(tablePos) && random.nextFloat() < 0.6F) {
+                    // Fork change: in a chunk that is still generating, setBlock keeps the old block entity when the new block
+                    // has one too, so the Spellstone Table's block entity would stay under the enchanting table.
+                    level.getChunk(tablePos).removeBlockEntity(tablePos);
+                    level.setBlock(tablePos, Blocks.ENCHANTING_TABLE.defaultBlockState(), Block.UPDATE_ALL);
                 }
             }
         }

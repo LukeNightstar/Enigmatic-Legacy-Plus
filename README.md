@@ -55,6 +55,8 @@ This branch **modifies** Auviotre's Enigmatic Legacy Plus (1.21.1-1.1.3). The mo
 - Death crystals and Hearts of the Abyss stay visible after they are reloaded, and syncing who may see them can no longer
   disconnect a client.
 - Chests that give two one-time rewards give both.
+- Spellstone Huts: when the Spellstone Table is swapped for an enchanting table, its block entity is removed too, so new
+  chunks no longer log "Trying to set block entity" warnings or "Failed to create block entity" errors for it.
 - Flight items (Gift of the Heaven, Grace of the Creator, Revival Leaves, Heart of Creation, Spelltuner) also raise the
   client's `mayfly` ability flag while they grant flight, so client mods that read it see the player as able to fly.
   The server's abilities are unchanged.
